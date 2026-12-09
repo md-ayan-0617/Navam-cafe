@@ -1,4 +1,5 @@
 import { VinylWallHero } from '../components/hero/VinylWallHero';
+import { Cafe360Tour } from '../components/Cafe360Tour';
 import { MalgudiMuralSection } from '../components/sections/MalgudiMuralSection';
 import { TurntableSection } from '../components/three/TurntableSection';
 import { PinnedMenuDeck } from '../components/sections/PinnedMenuDeck';
@@ -12,6 +13,7 @@ export const HomePage = () => {
   return (
     <>
       <VinylWallHero />
+      <Cafe360Tour />
       <PinnedMenuDeck />
       <MalgudiMuralSection />
       <TurntableSection />
@@ -19,8 +21,8 @@ export const HomePage = () => {
       <ManifestoSection />
       <LookbookSection
         limit={8}
-        kicker="05 / POLAROID LOOKBOOK • BHILAI"
-        title="ATMOSPHERE & FOOD CLOSE-UPS."
+        kicker="05 / POLAROID LOOKBOOK • CRATER SECTOR 09"
+        title="DOME BOOTHS & GALLEY POURS."
       />
       <ScrapbookBoard />
       <ReviewsSection />

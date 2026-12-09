@@ -7,7 +7,9 @@ import { SCRAPBOOK_ITEMS } from '../../data/cafeData';
 import { RetroImage } from '../artwork/RetroImage';
 import styles from './ScrapbookBoard.module.css';
 
-gsap.registerPlugin(Draggable);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(Draggable);
+}
 
 const DESKTOP_POSITIONS = [
   { x: 34, y: 34, rotate: -3.5 },
@@ -124,11 +126,14 @@ export const ScrapbookBoard = () => {
   const activePhoto = selectedIndex !== null ? SCRAPBOOK_ITEMS[selectedIndex] : null;
 
   return (
-    <section className={styles.section} aria-label="70 Cafe Interactive Photo Pinboard">
+    <section
+      className={styles.section}
+      aria-label="The 90's Cafe Interactive Lunar Photo Pinboard"
+    >
       <div className="container">
         <div className={styles.headerRow}>
           <div>
-            <div className={styles.kicker}>05 / 70 CAFE MEMORY PINBOARD</div>
+            <div className={styles.kicker}>05 / LUNAR OUTPOST MEMORY PINBOARD</div>
             <h2 className={styles.title}>POLAROIDS, POUR-OVERS &amp; ACOUSTIC NIGHTS.</h2>
             <p className={styles.subtitle}>
               Real snapshots from our walnut booths, Walkman mixtape corner, espresso bar, and
@@ -251,7 +256,7 @@ export const ScrapbookBoard = () => {
           })}
 
           <div className={styles.boardFooterBadge}>
-            <span>70 CAFE ARCHIVE • SHIVAJI CHOWK, BHILAI</span>
+            <span>THE 90&apos;S CAFE ARCHIVE • CRATER SECTOR 09, MOON</span>
             <span>DRAG TO REARRANGE OR TAP TO ZOOM +</span>
           </div>
         </div>

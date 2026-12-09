@@ -39,7 +39,7 @@ const TurntableFallback = () => (
       <circle cx="184" cy="36" r="10" fill="#2A2826" stroke="#F2EFE9" strokeWidth="2" />
     </svg>
     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
-      70 CAFE — SIDE A ANALOG TURNTABLE
+      THE 90&apos;S CAFE — LUNAR PRESSING TURNTABLE
     </div>
   </div>
 );
@@ -155,7 +155,7 @@ export const TurntableSection = () => {
               <div className={styles.specBox}>
                 <div className={styles.specLabel}>CENTER LABEL</div>
                 <div className={styles.specVal} style={{ fontFamily: 'var(--font-brand)' }}>
-                  70 CAFE — SIDE A
+                  THE 90&apos;S CAFE — LUNAR PRESSING
                 </div>
               </div>
 

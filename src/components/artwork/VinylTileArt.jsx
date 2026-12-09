@@ -52,7 +52,7 @@ export const VinylTileArt = ({ tile, isSpinning }) => {
             fontFamily="Righteous, sans-serif"
             fontWeight="400"
           >
-            70 CAFE • BHILAI
+            90S • LUNAR
           </text>
           <text
             x="60"

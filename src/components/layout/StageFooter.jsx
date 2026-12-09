@@ -56,14 +56,14 @@ export const StageFooter = () => {
           <div>
             <div className={styles.label}>SIDE B • LINER NOTES</div>
             <p className={styles.story}>
-              Born in Bhilai as a tribute to 1990s vinyl pressings, Doordarshan evenings, and
-              Malgudi Days storytelling. 100% pure vegetarian kitchen with vegan-friendly pours.
+              Pressurized at Crater Sector 09 as a tribute to 1990s vinyl pressings, Doordarshan
+              evenings, and Malgudi Days storytelling. 100% pure vegetarian lunar galley.
             </p>
             <div className={styles.badges}>
               <span className={styles.miniBadge}>100% PURE VEG</span>
               <span className={styles.miniBadge}>VEGAN FRIENDLY</span>
-              <span className={styles.miniBadge}>FREE PARKING</span>
-              <span className={styles.miniBadge}>WHEELCHAIR ACCESSIBLE</span>
+              <span className={styles.miniBadge}>ROVER PARKING</span>
+              <span className={styles.miniBadge}>AIRLOCK ACCESSIBLE</span>
             </div>
           </div>
 
@@ -82,54 +82,51 @@ export const StageFooter = () => {
               </li>
               <li>
                 <Link to="/vibe" className={styles.linkItem}>
-                  03 / VIBE &amp; SCRAPBOOK
+                  03 / VIBE &amp; PINBOARD
                 </Link>
               </li>
               <li>
                 <Link to="/reserve" className={styles.linkItem}>
-                  04 / RESERVE A TABLE
+                  04 / RESERVE A BOOTH
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className={styles.linkItem}>
-                  05 / VISIT BHILAI
+                  05 / SECTOR 09 RADAR MAP
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <div className={styles.label}>STATION COORDINATES</div>
+            <div className={styles.label}>LUNAR OUTPOST</div>
             <p className={styles.infoText}>
               {CAFE_INFO.address}
               <br />
               <br />
-              <strong style={{ color: '#E59A3C' }}>OPEN DAILY:</strong>
+              <strong style={{ color: '#E59A3C' }}>OPEN HOURS:</strong>
               <br />
               {CAFE_INFO.timings}
             </p>
           </div>
 
           <div>
-            <div className={styles.label}>DIRECT LINE</div>
+            <div className={styles.label}>COMMS FREQUENCY</div>
             <p className={styles.infoText}>
-              <a href={`tel:${CAFE_INFO.phone.replace(/\s+/g, '')}`} className={styles.linkItem}>
-                {CAFE_INFO.phone}
-              </a>
+              <span>{CAFE_INFO.phone}</span>
               <br />
-              <a
-                href={`https://wa.me/${CAFE_INFO.whatsappRaw}`}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.linkItem}
-              >
-                WHATSAPP BOOKINGS ↗
-              </a>
+              <span style={{ color: '#E59A3C' }}>{CAFE_INFO.commsChannel}</span>
+              <br />
+              <span>{CAFE_INFO.email}</span>
+              <br />
+              <Link to="/reserve" className={styles.linkItem}>
+                INSTANT TABLE BOOKING ↗
+              </Link>
               <br />
               <br />
-              LIVE ACOUSTIC NIGHTS
+              ZERO-G ACOUSTIC NIGHTS
               <br />
-              SPORTS SCREENING WALL
+              EARTHRISE SCREENING DOME
             </p>
           </div>
         </div>
@@ -137,14 +134,14 @@ export const StageFooter = () => {
         {/* Effect 10: Giant Stretching Wordmark */}
         <div className={styles.wordmarkWrap}>
           <div ref={wordmarkRef} className={styles.giantWordmark}>
-            70 CAFE <span>•</span> BHILAI
+            THE 90&apos;S CAFE <span>•</span> MOON
           </div>
         </div>
 
         <div className={styles.bottomBar}>
-          <span>ता ना ना ताना ना ना ना... • WE SERVE 70 CAFE MEMORIES</span>
+          <span>ता ना ना ताना ना ना ना... • WE SERVE 90S MEMORIES IN ZERO GRAVITY</span>
           <span>{CAFE_INFO.coordinates}</span>
-          <span>© {new Date().getFullYear()} {CAFE_INFO.name.toUpperCase()}</span>
+          <span>© {new Date().getFullYear()} {CAFE_INFO.shortName}</span>
         </div>
       </div>
     </footer>

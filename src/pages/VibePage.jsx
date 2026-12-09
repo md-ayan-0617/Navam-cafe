@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Check } from 'lucide-react';
 import { CAFE_INFO, CELEBRATION_PACKAGES, FAQ_ITEMS } from '../data/cafeData';
+import { Cafe360Tour } from '../components/Cafe360Tour';
 import { LookbookSection } from '../components/sections/LookbookSection';
 import { AcousticStageSection } from '../components/sections/AcousticStageSection';
 import { ScrapbookBoard } from '../components/sections/ScrapbookBoard';
@@ -14,20 +15,22 @@ export const VibePage = () => {
     <div className={styles.page}>
       <section className={styles.heroBand}>
         <div className="container">
-          <div className={styles.kicker}>INSIDE 70 CAFE • BHILAI</div>
-          <h1 className={styles.title}>THE 70 CAFE VIBE, LOOKBOOK &amp; HAPPENINGS.</h1>
+          <div className={styles.kicker}>INSIDE {CAFE_INFO.shortName} • LUNAR OUTPOST</div>
+          <h1 className={styles.title}>SEA OF TRANQUILITY VIBE, LOOKBOOK &amp; EVENTS.</h1>
           <p className={styles.lead}>
-            From our 24-frame vinyl checkerboard wall and emerald-green acoustic stage to the
-            hand-inked Malgudi railway station mural, quilted AC leather booths, and fairy-lit
-            evening patio — explore every corner of {CAFE_INFO.name}.
+            From our 36-frame vinyl checkerboard wall and emerald-green acoustic stage to the
+            hand-inked Malgudi-Moon mural, quilted pressurized booths, and fairy-lit dome courtyard —
+            explore every corner of {CAFE_INFO.name} at {CAFE_INFO.landmark}.
           </p>
         </div>
       </section>
 
       <LookbookSection
-        kicker="EDITORIAL LOOKBOOK • 10 REAL SPACES & PLATES"
-        title="AC LOUNGE, PATIO & KITCHEN POUR."
+        kicker="EDITORIAL LOOKBOOK • 8 LUNAR SPACES & PLATES"
+        title="DOME LOUNGE, PATIO & GALLEY POUR."
       />
+
+      <Cafe360Tour />
 
       <AcousticStageSection />
 

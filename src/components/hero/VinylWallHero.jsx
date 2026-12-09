@@ -201,14 +201,12 @@ export const VinylWallHero = () => {
       <div className={`container ${styles.topMeta}`}>
         <div className={styles.motifText}>
           <span>ता ना ना ताना ना ना ना...</span>
-          <span className={styles.motifSub}>• SIDE A / VINYL WALL</span>
+          <span className={styles.motifSub}>• {CAFE_INFO.subLabel}</span>
           <span ref={trackReadoutRef} className={styles.trackReadout}>
             TRACK 01 / 08
           </span>
         </div>
-        <div className={styles.motifSub}>
-          OPEN TODAY: 11:00 AM – 11:00 PM • SHIVAJI CHOWK, BHILAI
-        </div>
+        <div className={styles.motifSub}>{CAFE_INFO.timings}</div>
       </div>
 
       {/* Centerpiece 12-Col x 3-Row Horizontal Checkerboard Wall */}
@@ -224,25 +222,28 @@ export const VinylWallHero = () => {
       <div className={`container ${styles.headlineArea}`}>
         <div className={styles.headlineRow}>
           <h1 ref={headlineRef} className={styles.heroTitle}>
-            WE SERVE <span className={styles.brandWord}>70 CAFE</span>
+            WE SERVE <span className={styles.brandWord}>90S</span> MEMORIES
             <br />
-            MEMORIES.
+            IN ZERO GRAVITY.
           </h1>
 
           <div className={styles.heroRightCol}>
-            <span className={styles.subBadge}>{CAFE_INFO.dietary.toUpperCase()} • BHILAI</span>
+            <span className={styles.subBadge}>{CAFE_INFO.dietary.toUpperCase()} • MOON 000090</span>
             <p className={styles.heroCaption}>
-              Scroll to glide through our 36-frame Vinyl &amp; Pure-Veg Gallery Wall at{' '}
-              <span className={styles.inlineBrand}>70 Cafe</span>. Click any record to spin a
-              classic while sipping hot espresso affogato.
+              Scroll to glide through our 36-frame Vinyl &amp; Pure-Veg Gallery Wall at Crater
+              Sector 09. Click any record to spin a lunar pressing with hot Zero-G Espresso
+              Affogato.
             </p>
             <div className={styles.heroCtas}>
               <Link to="/menu" className={styles.primaryCta}>
                 EXPLORE PURE VEG MENU →
               </Link>
               <Link to="/reserve" className={styles.secondaryCta}>
-                BOOK YOUR TABLE
+                BOOK DOME BOOTH
               </Link>
+              <a href="#lunar-dome-tour" className={styles.secondaryCta}>
+                3D LUNAR DOME ↓
+              </a>
             </div>
           </div>
         </div>
@@ -260,11 +261,11 @@ export const VinylWallHero = () => {
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
             <Guitar size={15} color="#A8E6CF" />
-            <span>GREEN GUITAR STAGE • LIVE ACOUSTIC &amp; MATCH NIGHTS</span>
+            <span>GREEN GUITAR STAGE • ZERO-G ACOUSTIC &amp; EARTHRISE NIGHTS</span>
           </div>
 
-          <a href="#pinned-menu" className={styles.scrollPrompt}>
-            <span>SCROLL TO PAN VINYL WALL</span>
+          <a href="#lunar-dome-tour" className={styles.scrollPrompt}>
+            <span>EXPLORE SECTOR 09 DOME</span>
             <ArrowDown size={15} />
           </a>
         </div>

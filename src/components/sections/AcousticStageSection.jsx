@@ -124,8 +124,9 @@ export const AcousticStageSection = () => {
               WARM TRACK LIGHTS.
             </h2>
             <p className={styles.subtitle}>
-              Every weekend our walnut stage corner comes alive with Bhilai&apos;s acoustic bands,
-              90s Indipop sing-alongs, and big-screen cricket &amp; football screenings.
+              Every lunar weekend our walnut stage corner comes alive with Sea of Tranquility
+              acoustic bands, 90s unplugged sing-alongs, and big-screen Earthrise &amp; match
+              screenings.
             </p>
 
             <div className={styles.scheduleList}>

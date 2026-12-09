@@ -12,7 +12,7 @@ const WORDS = [
   { text: 'ZERO', tone: 'red' },
   { text: 'MEAT.', tone: 'red' },
   { text: 'PURE', tone: 'walnut' },
-  { text: '70 CAFE', tone: 'red' },
+  { text: '90S', tone: 'red' },
   { text: 'NOSTALGIA.', tone: 'walnut' },
 ];
 
@@ -62,7 +62,7 @@ export const ManifestoSection = () => {
   }, []);
 
   const marqueeText =
-    '100% PURE VEG • LIVE ACOUSTIC MUSIC • SPORTS SCREENING • MALGUDI VIBES • SHIVAJI CHOWK BHILAI • ';
+    '100% PURE VEG • LIVE ACOUSTIC MUSIC • EARTHRISE SCREENINGS • MALGUDI VIBES • CRATER SECTOR 09 • ';
 
   return (
     <section ref={sectionRef} className={styles.section} aria-label="Cafe Manifesto">
@@ -76,7 +76,7 @@ export const ManifestoSection = () => {
       </div>
 
       <div className={`container ${styles.manifestoWrap} js-manifesto-trigger`}>
-        <div className={styles.kicker}>04 / 70 CAFE MANIFESTO</div>
+        <div className={styles.kicker}>04 / THE 90&apos;S CAFE LUNAR MANIFESTO</div>
         <h2 className={styles.statement}>
           {WORDS.map((w, idx) => (
             <span key={idx} className={styles.wordOutline}>

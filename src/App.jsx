@@ -133,7 +133,7 @@ const RouteErrorFallback = () => {
             border: '2px solid #141414',
           }}
         >
-          ← BACK TO 70 CAFE HOME
+          ← BACK TO THE 90&apos;S CAFE HOME
         </Link>
       </div>
     </section>

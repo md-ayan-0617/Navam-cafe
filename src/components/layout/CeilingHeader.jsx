@@ -25,11 +25,11 @@ export const CeilingHeader = () => {
           <Link to="/" className={styles.brand} onClick={closeDrawer}>
             <span className={styles.vinylDot} aria-hidden="true" />
             <span className={styles.brandFull}>{CAFE_INFO.shortName}</span>
-            <span className={styles.brandShort}>70 CAFE</span>
+            <span className={styles.brandShort}>THE 90&apos;S CAFE</span>
           </Link>
           <span className={styles.openBadge} title={CAFE_INFO.timings}>
             <span className={styles.pulseDot} aria-hidden="true" />
-            OPEN 11AM–11PM
+            LUNAR 24/7 • 11–11 UTC
           </span>
         </div>
 
@@ -126,7 +126,7 @@ export const CeilingHeader = () => {
             }
             onClick={closeDrawer}
           >
-            <span>03 / VIBE &amp; 360° TOUR</span>
+            <span>03 / VIBE &amp; LUNAR DOME</span>
             <span>→</span>
           </NavLink>
           <NavLink
@@ -136,13 +136,13 @@ export const CeilingHeader = () => {
             }
             onClick={closeDrawer}
           >
-            <span>04 / CONTACT &amp; MAP</span>
+            <span>04 / CONTACT &amp; RADAR</span>
             <span>→</span>
           </NavLink>
         </div>
 
         <div className={styles.mobileFooterMeta}>
-          <div className={styles.mobileHours}>OPEN DAILY • 11 AM – 11 PM</div>
+          <div className={styles.mobileHours}>{CAFE_INFO.timings}</div>
           <div className={styles.mobileAddress}>{CAFE_INFO.address}</div>
           <Link to="/reserve" className={styles.mobileReserveCta} onClick={closeDrawer}>
             [ RESERVE TABLE ↗ ]

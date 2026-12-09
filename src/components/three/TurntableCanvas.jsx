@@ -108,13 +108,13 @@ function createCenterLabelTexture(track, rpm) {
   ctx.fillRect(36, 212, 440, 88);
 
   ctx.fillStyle = '#F2EFE9';
-  ctx.font = 'bold 28px "Righteous", "Bungee", sans-serif';
+  ctx.font = 'bold 24px "Righteous", "Bungee", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('70 CAFE • SIDE A', cx, 118);
+  ctx.fillText("THE 90'S CAFE • LUNAR", cx, 118);
 
-  ctx.font = 'bold 17px "Space Mono", monospace';
+  ctx.font = 'bold 16px "Space Mono", monospace';
   ctx.fillStyle = '#FFE4A0';
-  ctx.fillText('BHILAI • 100% PURE VEG', cx, 152);
+  ctx.fillText('SEA OF TRANQUILITY • VEG', cx, 152);
 
   ctx.fillStyle = '#141414';
   ctx.font = 'bold 18px "Space Mono", monospace';

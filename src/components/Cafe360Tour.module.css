@@ -2,11 +2,11 @@
   position: relative;
   background: var(--bg-primary);
   border-bottom: 3px solid var(--border-ink);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .pinStage {
-  min-height: 100svh;
+  min-height: 78svh;
   display: flex;
   flex-direction: column;
   justify-content: center;

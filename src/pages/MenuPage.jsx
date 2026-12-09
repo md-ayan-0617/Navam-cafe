@@ -1,13 +1,15 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
-import { Check, MessageCircle, Plus, Search } from 'lucide-react';
+import { Check, ClipboardCheck, Plus, Search } from 'lucide-react';
 import { CAFE_INFO, MENU_CATEGORIES, MENU_ITEMS } from '../data/cafeData';
 import { useCafeStore } from '../store/useCafeStore';
 import { DishVisual } from '../components/artwork/DishVisual';
 import styles from './MenuPage.module.css';
 
-gsap.registerPlugin(Flip);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(Flip);
+}
 
 export const MenuPage = () => {
   const {
@@ -23,6 +25,7 @@ export const MenuPage = () => {
   const flipStateRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [hoveredDish, setHoveredDish] = useState(null);
+  const [orderSubmitted, setOrderSubmitted] = useState(false);
 
   const visibleItems = useMemo(() => {
     return MENU_ITEMS.filter((item) => {
@@ -39,13 +42,6 @@ export const MenuPage = () => {
 
   const selectedDishes = MENU_ITEMS.filter((item) => inquiryItems.includes(item.id));
   const selectedTotal = selectedDishes.reduce((acc, item) => acc + item.price, 0);
-
-  const inquiryWaUrl = useMemo(() => {
-    if (selectedDishes.length === 0) return '#';
-    const lines = selectedDishes.map((d) => `• ${d.name} (₹${d.price})`).join('\n');
-    const msg = `Hello *70 Cafe (Bhilai)*! I'd like to inquire / pre-order these pure-veg items for my table:\n${lines}\n\nEstimated Subtotal: ₹${selectedTotal}`;
-    return `https://wa.me/${CAFE_INFO.whatsappRaw}?text=${encodeURIComponent(msg)}`;
-  }, [selectedDishes, selectedTotal]);
 
   const handleSelectCategory = (cat) => {
     if (cat === activeCategory) return;
@@ -99,24 +95,26 @@ export const MenuPage = () => {
       <div className="container">
         <div className={styles.header}>
           <div>
-            <div className={styles.kicker}>100% PURE VEGETARIAN &amp; VEGAN KITCHEN • BHILAI</div>
+            <div className={styles.kicker}>
+              100% PURE VEGETARIAN &amp; VEGAN GALLEY • {CAFE_INFO.subLabel}
+            </div>
             <h1 className={styles.title}>
               <span style={{ fontFamily: 'var(--font-brand)', color: 'var(--accent-red)' }}>
-                70 CAFE
+                THE 90&apos;S
               </span>{' '}
               TRACKLIST MENU.
             </h1>
             <p className={styles.subtitle}>
-              19 freshly crafted pure-veg dishes, specialty Chikmagalur coffees, sourdough garlic
-              breads, and nostalgic desserts. Tap &ldquo;Add to Table Inquiry&rdquo; to build a
-              WhatsApp table pre-order.
+              18 freshly prepared pure-veg dishes, Zero-G espresso affogatos, blistered sourdough
+              garlic breads, and lunar desserts. Tap &ldquo;Add to Table Order&rdquo; to queue items
+              directly to your Dome Booth.
             </p>
           </div>
 
           <div className={styles.stampBox}>
             <span className="stamp-pill stamp-pill--red">100% PURE VEG.</span>
-            <span className="stamp-pill stamp-pill--green">VEGAN &amp; JAIN FRIENDLY.</span>
-            <span className="stamp-pill">11AM – 11PM</span>
+            <span className="stamp-pill stamp-pill--green">VEGAN &amp; ZERO-G FRIENDLY.</span>
+            <span className="stamp-pill">24/7 • 11–11 UTC</span>
           </div>
         </div>
 
@@ -126,12 +124,12 @@ export const MenuPage = () => {
             Oat, Almond, or Soy milk available for any Espresso Affogato, Cold Brew, or Latte.
           </div>
           <div className={styles.noteItem}>
-            <div className={styles.noteTitle}>JAIN PREPARATION AVAILABLE</div>
-            Pizzas, Pastas, Garlic Breads &amp; Nachos customizable without onion or garlic.
+            <div className={styles.noteTitle}>ZERO-ONION &amp; GARLIC PREP</div>
+            Pizzas, Pastas &amp; Nachos customizable on our dedicated clean prep station.
           </div>
           <div className={styles.noteItem}>
             <div className={styles.noteTitle}>SPICE &amp; HEAT CUSTOMIZATION</div>
-            Choose Mild Nostalgia, Classic Peri-Peri, or Extra Bhilai Chilli on every savory plate.
+            Choose Mild Nostalgia, Classic Peri-Peri, or Crater Flare Chilli on savory plates.
           </div>
         </div>
 
@@ -213,11 +211,14 @@ export const MenuPage = () => {
                 <div className={styles.cardFooter}>
                   <button
                     type="button"
-                    onClick={() => toggleInquiryItem(item.id)}
+                    onClick={() => {
+                      setOrderSubmitted(false);
+                      toggleInquiryItem(item.id);
+                    }}
                     className={`${styles.addBtn} ${added ? styles.addBtnActive : ''}`}
                   >
                     {added ? <Check size={15} /> : <Plus size={15} />}
-                    <span>{added ? 'ADDED TO TABLE INQUIRY' : 'ADD TO TABLE INQUIRY'}</span>
+                    <span>{added ? 'QUEUED FOR BOOTH' : 'ADD TO TABLE ORDER'}</span>
                   </button>
                 </div>
               </article>
@@ -227,23 +228,35 @@ export const MenuPage = () => {
       </div>
 
       {selectedDishes.length > 0 && (
-        <div className={styles.inquiryDock} role="region" aria-label="Table Order Inquiry">
+        <div className={styles.inquiryDock} role="region" aria-label="Dome Table Order Builder">
           <div className={styles.inquiryMeta}>
-            <strong>{selectedDishes.length} DISHES SELECTED</strong> • EST. SUBTOTAL:{' '}
+            <strong>{selectedDishes.length} DISHES QUEUED</strong> • EST. TOTAL:{' '}
             <span style={{ color: '#E59A3C', fontWeight: 700 }}>₹{selectedTotal}</span>
+            {orderSubmitted && (
+              <span style={{ marginLeft: '0.65rem', color: '#2FB37C', fontWeight: 700 }}>
+                ✓ SENT TO SECTOR 09 GALLEY
+              </span>
+            )}
           </div>
           <div className={styles.inquiryActions}>
-            <button type="button" onClick={clearInquiry} className={styles.clearBtn}>
+            <button
+              type="button"
+              onClick={() => {
+                clearInquiry();
+                setOrderSubmitted(false);
+              }}
+              className={styles.clearBtn}
+            >
               CLEAR
             </button>
-            <a
-              href={inquiryWaUrl}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => setOrderSubmitted(true)}
               className={styles.waSendBtn}
             >
-              <MessageCircle size={15} /> SEND TABLE INQUIRY ON WHATSAPP ↗
-            </a>
+              <ClipboardCheck size={15} />{' '}
+              {orderSubmitted ? 'ORDER TICKET CONFIRMED ✓' : 'CONFIRM DOME TABLE ORDER ✓'}
+            </button>
           </div>
         </div>
       )}

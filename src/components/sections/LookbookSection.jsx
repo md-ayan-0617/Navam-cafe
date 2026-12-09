@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const LookbookSection = ({
   limit,
-  kicker = 'VISUAL LOOKBOOK • BHILAI',
+  kicker = 'VISUAL LOOKBOOK • CRATER SECTOR 09',
   title = 'INSIDE & ON THE TABLE.',
 }) => {
   const sectionRef = useRef(null);

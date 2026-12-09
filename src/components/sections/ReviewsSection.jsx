@@ -39,23 +39,23 @@ export const ReviewsSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Bhilai Diner Reviews">
+    <section ref={sectionRef} className={styles.section} aria-label="Lunar Outpost Diner Reviews">
       <div className="container">
         <div className="ink-divider" style={{ marginBottom: '2.25rem' }} aria-hidden="true" />
         <div className={styles.headerRow}>
           <div>
-            <div className={styles.kicker}>06 / DINER REVIEWS WALL • BHILAI</div>
+            <div className={styles.kicker}>06 / OFF-WORLD DINER LOGS • MOON</div>
             <h2 className={styles.title}>
               STORIES FROM
               <br />
-              SHIVAJI CHOWK.
+              SEA OF TRANQUILITY.
             </h2>
             <div className={styles.ratingBadge}>
-              RATED {CAFE_INFO.rating} ACROSS {CAFE_INFO.reviewCount.toUpperCase()} IN BHILAI
+              RATED {CAFE_INFO.rating} ACROSS {CAFE_INFO.reviewCount.toUpperCase()}
             </div>
           </div>
           <Link to="/reserve" className="stamp-pill stamp-pill--red">
-            BOOK A BOOTH OR BIRTHDAY JAM ↗
+            BOOK A DOME BOOTH OR ORBIT JAM ↗
           </Link>
         </div>
 

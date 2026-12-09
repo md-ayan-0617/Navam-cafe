@@ -178,7 +178,7 @@ export const MalgudiMuralSection = () => {
             <h2 className={styles.title}>
               TA NA NA, TANA NA NA NA...
               <br />
-              MALGUDI JUNCTION, BHILAI.
+              MALGUDI JUNCTION ON THE MOON.
             </h2>
           </div>
 
@@ -205,13 +205,13 @@ export const MalgudiMuralSection = () => {
               <div ref={scanlineRef} className={styles.scanlineWipe} aria-hidden="true" />
               <ImageWithFallback
                 src={CAFE_INFO.photoSlots.malgudiMural}
-                alt="70 Cafe hand-drawn Malgudi Days wall mural in Bhilai"
-                fallbackTitle="MALGUDI STATION MURAL"
-                fallbackSubtitle="Drop real cafe photo at public/images/malgudi-mural.jpg"
+                alt="The 90's Cafe hand-drawn Malgudi Days Lunar wall mural"
+                fallbackTitle="MALGUDI LUNAR MURAL"
+                fallbackSubtitle="Crater Sector 09 Interior Archive"
                 className={styles.photoImg}
               />
               <div className={styles.photoCaption}>
-                REAL INTERIOR SHOT — MALGUDI STATION WALL &amp; QUILTED SADDLE LEATHER BOOTHS
+                DOME INTERIOR ARCHIVE — MALGUDI WALL &amp; QUILTED SADDLE LEATHER BOOTHS
               </div>
             </div>
           ) : (
@@ -245,6 +245,21 @@ export const MalgudiMuralSection = () => {
                   d="M420 275 Q 530 218 655 268"
                   strokeWidth="1.8"
                 />
+                {/* Hand-inked Lunar Glass Dome & Tiny Moon Rover on Ridge */}
+                <g className="js-stage-1">
+                  <path
+                    d="M490 250 A 38 34 0 0 1 566 250 Z"
+                    fill="#FAF8F4"
+                    strokeWidth="2.1"
+                  />
+                  <path d="M510 218 V 250 M528 216 V 250 M546 218 V 250" strokeWidth="1.3" />
+                  <circle cx="528" cy="212" r="4" fill="#D93829" strokeWidth="1.5" />
+                  <rect x="578" y="236" width="24" height="10" rx="2" fill="#EAE5DC" strokeWidth="1.7" />
+                  <path d="M590 236 V 225 L598 221" strokeWidth="1.5" />
+                  <circle cx="582" cy="249" r="3.5" fill="#141414" />
+                  <circle cx="590" cy="249" r="3.5" fill="#141414" />
+                  <circle cx="598" cy="249" r="3.5" fill="#141414" />
+                </g>
                 <path
                   className="js-stage-1"
                   d="M415 92 C415 76 436 68 452 78 C462 60 494 60 506 78 C524 72 544 82 542 98 C554 108 544 122 526 122 L428 122 C410 122 404 102 415 92 Z"
@@ -686,24 +701,25 @@ export const MalgudiMuralSection = () => {
 
       <div className={`container ${styles.storyGrid}`}>
         <div className={`ink-box ${styles.storyCard}`}>
-          <div className={styles.storyKickerRed}>OUR STORY • BHILAI</div>
+          <div className={styles.storyKickerRed}>OUR STORY • SEA OF TRANQUILITY</div>
           <h3 className={styles.storyTitle}>
             WHERE 1990S NOSTALGIA MEETS PURE VEG COMFORT.
           </h3>
           <p className={styles.storyText}>
             Built around hand-drawn Malgudi Days station stories, Doordarshan evenings, and analog
-            vinyl pressings, 70 Cafe is Bhilai&apos;s cozy pure-vegetarian living room.
+            vinyl pressings, The 90&apos;s Cafe is Crater Sector 09&apos;s cozy pure-vegetarian
+            living room.
           </p>
         </div>
 
         <div className={`ink-box ${styles.storyCard}`}>
-          <div className={styles.storyKickerGreen}>KITCHEN PHILOSOPHY</div>
+          <div className={styles.storyKickerGreen}>GALLEY PHILOSOPHY</div>
           <h3 className={styles.storyTitle}>
             FRESHLY BAKED BREADS. ZERO PRESERVATIVES.
           </h3>
           <p className={styles.storyText}>
             Every sourdough garlic loaf is blistered to order, sauces are slow-simmered in-house,
-            and our espresso is pulled fresh from single-origin Chikmagalur dark-roast beans.
+            and our espresso is pulled fresh for smooth Zero-G Affogato pours.
           </p>
         </div>
       </div>
@@ -716,8 +732,8 @@ export const MalgudiMuralSection = () => {
         </div>
         <div className={`leather-quilted ${styles.leatherSeat}`}>
           <div className={`container ${styles.seatMeta}`}>
-            <span>QUILTED SADDLE LEATHER BOOTHS • HAND-DRAWN BY LOCAL ARTISTS</span>
-            <span>POSTBOX RED KITE EDITION • 70 CAFE BHILAI</span>
+            <span>QUILTED SADDLE LEATHER BOOTHS • HAND-INKED LUNAR OUTPOST</span>
+            <span>POSTBOX RED KITE EDITION • CRATER SECTOR 09</span>
           </div>
         </div>
       </div>

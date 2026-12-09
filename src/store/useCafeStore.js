@@ -1,30 +1,6 @@
 import { create } from 'zustand';
 
-export type MenuCategory =
-  | 'ALL'
-  | 'COFFEE & AFFOGATO'
-  | 'GARLIC BREADS & TOASTS'
-  | 'BURGERS & PLATTERS'
-  | 'PASTA & WOOD-FIRED'
-  | 'CHAI & SHAKES'
-  | 'DESSERTS & VEGAN';
-
-interface CafeState {
-  nightMode: boolean;
-  toggleNightMode: () => void;
-  setNightMode: (val: boolean) => void;
-  activeVinylId: string | null;
-  setActiveVinylId: (id: string | null) => void;
-  activeCategory: MenuCategory;
-  setActiveCategory: (category: MenuCategory) => void;
-  inquiryItems: string[];
-  toggleInquiryItem: (itemId: string) => void;
-  clearInquiry: () => void;
-  audioEnabled: boolean;
-  toggleAudio: () => void;
-}
-
-export const useCafeStore = create<CafeState>((set) => ({
+export const useCafeStore = create((set) => ({
   nightMode: false,
   toggleNightMode: () =>
     set((state) => {

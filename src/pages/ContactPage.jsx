@@ -1,94 +1,90 @@
-import { MapPin, Phone, Clock, Navigation, MessageCircle, Compass } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { MapPin, Phone, Clock, Radio, Mail, Compass, Check } from 'lucide-react';
 import { CAFE_INFO } from '../data/cafeData';
+import { LunarSectorMap } from '../components/artwork/LunarSectorMap';
 import styles from './ContactPage.module.css';
 
 export const ContactPage = () => {
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${CAFE_INFO.name} ${CAFE_INFO.address}`
-  )}`;
-  const embedMapUrl =
-    'https://maps.google.com/maps?q=21.2096714,81.3260478+(70+Cafe,+Shivaji+Chowk,+Bhilai)&t=&z=17&output=embed';
+  const [copiedComms, setCopiedComms] = useState(false);
+
+  const handleCopyComms = () => {
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(`${CAFE_INFO.phone} | ${CAFE_INFO.email}`).catch(() => {});
+    }
+    setCopiedComms(true);
+    window.setTimeout(() => setCopiedComms(false), 2000);
+  };
 
   return (
     <section className={styles.page}>
       <div className="container">
-        <div className={styles.kicker}>STATION COORDINATES • BHILAI</div>
-        <h1 className={styles.title}>FIND US AT SHIVAJI CHOWK.</h1>
+        <div className={styles.kicker}>LUNAR COORDINATES • SEA OF TRANQUILITY</div>
+        <h1 className={styles.title}>FIND US AT CRATER SECTOR 09.</h1>
 
         <div className={styles.grid}>
           <div className={styles.detailsCard}>
             <div>
               <div className={styles.block}>
                 <div className={styles.blockLabel}>
-                  <MapPin size={14} /> ADDRESS
+                  <MapPin size={14} /> FICTIONAL LUNAR ADDRESS
                 </div>
                 <div className={styles.blockValue}>{CAFE_INFO.address}</div>
                 <p className={styles.noteText}>
-                  <strong>Landmark Directions:</strong> Just off Nehru Nagar Square along the main
-                  Civic Centre – Nehru Nagar East route at Shivaji Chowk. Look for our matte-black
-                  facade and warm tungsten track lights.
+                  <strong>Navigation Bearings:</strong> Follow Apollo 11 Boulevard northeast from
+                  Tranquility Base toward Sector 09. Look for our matte-black geodesic airlock and
+                  warm tungsten track lights glowing through the dome.
                 </p>
               </div>
 
               <div className={styles.block} style={{ marginTop: '1rem' }}>
                 <div className={styles.blockLabel}>
-                  <Clock size={14} /> OPENING HOURS
+                  <Clock size={14} /> OPERATING HOURS
                 </div>
                 <div className={styles.blockValue}>{CAFE_INFO.timings}</div>
                 <p className={styles.noteText}>
-                  Daily Sunset Chai &amp; Garlic Bread Happy Hours: 4:00 PM – 7:00 PM. Friday
-                  Acoustic Jam: 8:00 PM onwards.
+                  Daily Earthrise Chai &amp; Garlic Bread Happy Hours: 16:00 – 19:00 UTC. Friday
+                  Zero-G Acoustic Jam: 20:00 UTC onwards.
                 </p>
               </div>
 
               <div className={styles.block} style={{ marginTop: '1rem' }}>
                 <div className={styles.blockLabel}>
-                  <Phone size={14} /> PHONE &amp; WHATSAPP
+                  <Phone size={14} /> COMMS FREQUENCY &amp; SUB-SPACE MAIL
                 </div>
-                <div className={styles.blockValue}>{CAFE_INFO.phone}</div>
+                <div className={styles.blockValue}>
+                  {CAFE_INFO.phone} • {CAFE_INFO.commsChannel}
+                </div>
+                <p className={styles.noteText}>
+                  <Mail size={13} style={{ display: 'inline', verticalAlign: 'middle' }} />{' '}
+                  {CAFE_INFO.email} • {CAFE_INFO.socialHandle}
+                </p>
               </div>
 
               <div style={{ marginTop: '1rem', fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>
                 <div className={styles.blockLabel}>
-                  <Compass size={14} /> PARKING &amp; ACCESSIBILITY
+                  <Compass size={14} /> ROVER DOCK &amp; ACCESSIBILITY
                 </div>
                 <div>
-                  Free dedicated 2-wheeler &amp; car parking right outside the gate • Wheelchair
-                  accessible ground entry • High-speed Wi-Fi • UPI, Cards &amp; NFC accepted.
+                  Free pressurized Rover Parking at Bay 09 • Airlock accessible ramp entry •
+                  Sub-space relay Wi-Fi • Lunar Credits, Cards &amp; NFC accepted.
                 </div>
               </div>
             </div>
 
             <div className={styles.actions}>
-              <a href={`tel:${CAFE_INFO.phone.replace(/\s+/g, '')}`} className={styles.callBtn}>
-                <Phone size={15} /> CALL CAFE
-              </a>
-              <a
-                href={`https://wa.me/${CAFE_INFO.whatsappRaw}`}
-                target="_blank"
-                rel="noreferrer"
-                className={styles.waBtn}
-              >
-                <MessageCircle size={15} /> WHATSAPP US
-              </a>
+              <button type="button" onClick={handleCopyComms} className={styles.callBtn}>
+                {copiedComms ? <Check size={15} /> : <Radio size={15} />}
+                {copiedComms ? 'COMMS COPIED ✓' : 'COPY COMMS & EMAIL'}
+              </button>
+              <Link to="/reserve" className={styles.waBtn}>
+                RESERVE A DOME BOOTH ↗
+              </Link>
             </div>
           </div>
 
           <div className={styles.mapCard}>
-            <iframe
-              src={embedMapUrl}
-              title="70 Cafe Shivaji Chowk Bhilai Google Map"
-              className={styles.mapFrame}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-
-            <div className={styles.mapFooter}>
-              <span>{CAFE_INFO.coordinates}</span>
-              <a href={mapsUrl} target="_blank" rel="noreferrer" className={styles.mapLink}>
-                <Navigation size={14} /> OPEN IN GOOGLE MAPS ↗
-              </a>
-            </div>
+            <LunarSectorMap compact={false} />
           </div>
         </div>
       </div>
