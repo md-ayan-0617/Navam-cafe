@@ -1,15 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-interface ImageWithFallbackProps {
-  src: string;
-  alt: string;
-  fallbackTitle: string;
-  fallbackSubtitle: string;
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
+export const ImageWithFallback = ({
   src,
   alt,
   fallbackTitle,
@@ -49,7 +40,14 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
         <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 800 }}>
           {fallbackTitle}
         </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', opacity: 0.75, marginTop: '0.35rem' }}>
+        <div
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.7rem',
+            opacity: 0.75,
+            marginTop: '0.35rem',
+          }}
+        >
           {fallbackSubtitle}
         </div>
       </div>

@@ -1,13 +1,6 @@
-import React from 'react';
-import type { MenuItem } from '../../data/cafeData';
 import { RetroImage } from './RetroImage';
 
-interface DishVisualProps {
-  item: MenuItem;
-  aspectRatio?: string;
-}
-
-export const DishVisual: React.FC<DishVisualProps> = ({ item, aspectRatio = '4 / 3' }) => {
+export const DishVisual = ({ item, aspectRatio = '4 / 3' }) => {
   return (
     <div
       style={{

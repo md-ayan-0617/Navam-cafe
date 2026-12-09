@@ -34,6 +34,7 @@
   --shadow-frame: 0 12px 24px rgba(17, 17, 17, 0.22);
 
   /* Typography Families */
+  --font-brand: 'Righteous', 'Bungee', sans-serif;
   --font-display: 'Anybody', sans-serif;
   --font-stamp: 'Rubik Mono One', 'Climate Crisis', sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;

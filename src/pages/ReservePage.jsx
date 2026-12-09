@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,11 +19,9 @@ const bookingSchema = z.object({
   notes: z.string().optional(),
 });
 
-type BookingFormValues = z.infer<typeof bookingSchema>;
-
-export const ReservePage: React.FC = () => {
-  const [confirmedUrl, setConfirmedUrl] = useState<string | null>(null);
-  const [summary, setSummary] = useState<BookingFormValues | null>(null);
+export const ReservePage = () => {
+  const [confirmedUrl, setConfirmedUrl] = useState(null);
+  const [summary, setSummary] = useState(null);
 
   const todayStr = new Date().toISOString().split('T')[0];
 
@@ -31,7 +29,7 @@ export const ReservePage: React.FC = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<BookingFormValues>({
+  } = useForm({
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       date: todayStr,
@@ -42,9 +40,9 @@ export const ReservePage: React.FC = () => {
     },
   });
 
-  const onSubmit = (data: BookingFormValues) => {
+  const onSubmit = (data) => {
     const message = [
-      `Hello *The 90's Cafe (Bhilai)*!`,
+      `Hello *70 Cafe (Bhilai)*!`,
       `I'd like to reserve a table:`,
       `• *Name:* ${data.guestName}`,
       `• *Phone:* ${data.phone}`,
@@ -69,7 +67,13 @@ export const ReservePage: React.FC = () => {
         <div className={styles.grid}>
           <div>
             <div className={styles.kicker}>RESERVE YOUR TABLE • INSTANT WHATSAPP</div>
-            <h1 className={styles.title}>BOOK A BOOTH AT THE 90&apos;S CAFE.</h1>
+            <h1 className={styles.title}>
+              BOOK A BOOTH AT{' '}
+              <span style={{ fontFamily: 'var(--font-brand)', color: 'var(--accent-red)' }}>
+                70 CAFE
+              </span>
+              .
+            </h1>
             <p className={styles.desc}>
               Planning an affogato catch-up, a 90s birthday jam session, or a match screening night
               with your crew? Reserve your preferred corner and confirm instantly via WhatsApp.

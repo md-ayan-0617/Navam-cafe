@@ -1,7 +1,7 @@
 .section {
   background: var(--bg-primary);
   border-bottom: 3px solid var(--border-ink);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .marqueeBand {

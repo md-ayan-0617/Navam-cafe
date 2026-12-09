@@ -3,7 +3,7 @@
   padding: clamp(3.5rem, 6vw, 5.5rem) 0 0;
   background-color: var(--bg-primary);
   border-top: 3px solid var(--border-ink);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .headerRow {

@@ -41,10 +41,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 1.8vw, 0.82rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font-brand);
+  font-size: clamp(1rem, 2.3vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   min-height: 44px;

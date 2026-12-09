@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Radio } from 'lucide-react';
@@ -7,10 +7,10 @@ import styles from './AcousticStageSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const AcousticStageSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const beamLeftRef = useRef<HTMLDivElement>(null);
-  const beamRightRef = useRef<HTMLDivElement>(null);
+export const AcousticStageSection = () => {
+  const sectionRef = useRef(null);
+  const beamLeftRef = useRef(null);
+  const beamRightRef = useRef(null);
   const [strumming, setStrumming] = useState(true);
 
   useEffect(() => {
@@ -18,7 +18,6 @@ export const AcousticStageSection: React.FC = () => {
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Effect 6: Spotlight beam parallax sweep
       gsap.to(beamLeftRef.current, {
         rotation: -4,
         x: 60,
@@ -56,7 +55,6 @@ export const AcousticStageSection: React.FC = () => {
 
       <div className="container">
         <div className={styles.grid}>
-          {/* Left: Wooden Stage Platform & Emerald Green Acoustic Guitar */}
           <div className={styles.stageCard}>
             <div className={styles.stageHeader}>
               <span>03 / UNPLUGGED CORNER</span>
@@ -70,35 +68,27 @@ export const AcousticStageSection: React.FC = () => {
               aria-label="Strum emerald acoustic guitar"
             >
               <svg viewBox="0 0 180 300" className={styles.guitarSvg} fill="none">
-                {/* Guitar stand */}
                 <path d="M52 280 L90 250 L128 280" stroke="#3C3834" strokeWidth="5" strokeLinecap="round" />
-                {/* Neck & Headstock */}
                 <rect x="82" y="20" width="16" height="125" fill="#4A2E1E" stroke="#111" strokeWidth="2.5" />
                 <path d="M77 10 h26 l-3 26 h-20 z" fill="#181818" stroke="#F2EFE9" strokeWidth="1.5" />
-                {/* Tuning pegs */}
                 <circle cx="74" cy="17" r="3" fill="#E59A3C" />
                 <circle cx="74" cy="25" r="3" fill="#E59A3C" />
                 <circle cx="106" cy="17" r="3" fill="#E59A3C" />
                 <circle cx="106" cy="25" r="3" fill="#E59A3C" />
-                {/* Emerald Green Acoustic Body (matched to cafe photo) */}
                 <path
                   d="M90 128 C60 128, 48 152, 58 176 C64 190, 56 198, 44 214 C28 238, 46 268, 90 268 C134 268, 152 238, 136 214 C124 198, 116 190, 122 176 C132 152, 120 128, 90 128 Z"
                   fill="#1E5641"
                   stroke="#0C241B"
                   strokeWidth="4"
                 />
-                {/* Gloss Highlight */}
                 <path
                   d="M52 224 C46 238, 54 252, 68 256"
                   stroke="rgba(255,255,255,0.2)"
                   strokeWidth="4"
                   strokeLinecap="round"
                 />
-                {/* Soundhole & Rosette */}
                 <circle cx="90" cy="184" r="20" fill="#111111" stroke="#E59A3C" strokeWidth="3" />
-                {/* Bridge */}
                 <rect x="70" y="226" width="40" height="9" rx="2" fill="#181818" />
-                {/* Strings */}
                 {[85, 87, 89, 91, 93, 95].map((x) => (
                   <line key={x} x1={x} y1="36" x2={x} y2="226" stroke="#D8D2C7" strokeWidth="0.8" />
                 ))}
@@ -126,7 +116,6 @@ export const AcousticStageSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Live Music & Sports Screening Schedule */}
           <div>
             <div className={styles.kicker}>LIVE ACOUSTIC NIGHTS • JAMMING SESSIONS</div>
             <h2 className={styles.title}>

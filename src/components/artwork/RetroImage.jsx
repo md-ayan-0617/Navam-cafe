@@ -1,16 +1,6 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-interface RetroImageProps {
-  src: string;
-  fallbackSrc?: string;
-  alt: string;
-  className?: string;
-  style?: React.CSSProperties;
-  aspectRatio?: string;
-  loading?: 'lazy' | 'eager';
-}
-
-export const RetroImage: React.FC<RetroImageProps> = ({
+export const RetroImage = ({
   src,
   fallbackSrc = '/images/affogato.jpg',
   alt,
@@ -22,8 +12,7 @@ export const RetroImage: React.FC<RetroImageProps> = ({
   const [imgSrc, setImgSrc] = useState(src);
   const [erroredTwice, setErroredTwice] = useState(false);
 
-  // Sync when prop src changes (e.g. switching dishes in PinnedMenuDeck)
-  React.useEffect(() => {
+  useEffect(() => {
     setImgSrc(src);
     setErroredTwice(false);
   }, [src]);

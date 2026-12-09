@@ -1,14 +1,13 @@
-import React from 'react';
 import { MapPin, Phone, Clock, Navigation, MessageCircle, Compass } from 'lucide-react';
 import { CAFE_INFO } from '../data/cafeData';
 import styles from './ContactPage.module.css';
 
-export const ContactPage: React.FC = () => {
+export const ContactPage = () => {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${CAFE_INFO.name} ${CAFE_INFO.address}`
   )}`;
   const embedMapUrl =
-    'https://maps.google.com/maps?q=21.2096714,81.3260478+(The+90%27s+Cafe,+Shivaji+Chowk,+Bhilai)&t=&z=17&output=embed';
+    'https://maps.google.com/maps?q=21.2096714,81.3260478+(70+Cafe,+Shivaji+Chowk,+Bhilai)&t=&z=17&output=embed';
 
   return (
     <section className={styles.page}>
@@ -78,7 +77,7 @@ export const ContactPage: React.FC = () => {
           <div className={styles.mapCard}>
             <iframe
               src={embedMapUrl}
-              title="The 90's Cafe Shivaji Chowk Bhilai Google Map"
+              title="70 Cafe Shivaji Chowk Bhilai Google Map"
               className={styles.mapFrame}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

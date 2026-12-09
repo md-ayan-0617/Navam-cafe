@@ -1,13 +1,6 @@
-import React from 'react';
-import type { WallTile } from '../../data/cafeData';
 import { RetroImage } from './RetroImage';
 
-interface VinylTileArtProps {
-  tile: WallTile;
-  isSpinning: boolean;
-}
-
-export const VinylTileArt: React.FC<VinylTileArtProps> = ({ tile, isSpinning }) => {
+export const VinylTileArt = ({ tile, isSpinning }) => {
   if (tile.kind === 'vinyl') {
     return (
       <div
@@ -56,10 +49,10 @@ export const VinylTileArt: React.FC<VinylTileArtProps> = ({ tile, isSpinning }) 
             textAnchor="middle"
             fill={tile.accentColor}
             fontSize="4.6"
-            fontFamily="Space Mono, monospace"
-            fontWeight="700"
+            fontFamily="Righteous, sans-serif"
+            fontWeight="400"
           >
-            90S • BHILAI
+            70 CAFE • BHILAI
           </text>
           <text
             x="60"
@@ -77,7 +70,6 @@ export const VinylTileArt: React.FC<VinylTileArtProps> = ({ tile, isSpinning }) 
     );
   }
 
-  // Real food & cafe interior photography frame tile
   return (
     <div
       style={{

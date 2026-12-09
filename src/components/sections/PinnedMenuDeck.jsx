@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,10 +10,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SIGNATURE_TRACKS = MENU_ITEMS.filter((item) => item.isSignature).slice(0, 6);
 
-export const PinnedMenuDeck: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const discRef = useRef<SVGSVGElement>(null);
+export const PinnedMenuDeck = () => {
+  const sectionRef = useRef(null);
+  const pinRef = useRef(null);
+  const discRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const activeDish = SIGNATURE_TRACKS[activeIndex] ?? SIGNATURE_TRACKS[0];
@@ -28,9 +28,11 @@ export const PinnedMenuDeck: React.FC = () => {
       mm.add('(min-width: 1024px)', () => {
         ScrollTrigger.create({
           trigger: pinRef.current,
-          start: 'top top',
-          end: '+=2400',
+          start: 'top 64px',
+          end: '+=1250',
           pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
           scrub: 0.6,
           onUpdate: (self) => {
             const idx = Math.min(
@@ -53,7 +55,12 @@ export const PinnedMenuDeck: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Signature Dishes Showcase">
+    <section
+      id="pinned-menu"
+      ref={sectionRef}
+      className={styles.section}
+      aria-label="Signature Dishes Showcase"
+    >
       <div ref={pinRef} className={styles.pinWrapper}>
         <div className="container">
           <div className={styles.splitGrid}>
@@ -148,7 +155,6 @@ export const PinnedMenuDeck: React.FC = () => {
               </div>
             </div>
 
-            {/* Right High-Contrast Food Photo Dish Card */}
             <div className={styles.rightCard}>
               <div className={styles.dishFrame}>
                 <DishVisual item={activeDish} />

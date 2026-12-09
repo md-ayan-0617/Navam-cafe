@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,15 +10,15 @@ import styles from './VinylWallHero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const VinylWallHero: React.FC = () => {
-  const heroRef = useRef<HTMLElement>(null);
-  const wallRef = useRef<HTMLDivElement>(null);
-  const row1Ref = useRef<HTMLDivElement>(null);
-  const row2Ref = useRef<HTMLDivElement>(null);
-  const row3Ref = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const trackReadoutRef = useRef<HTMLSpanElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
+export const VinylWallHero = () => {
+  const heroRef = useRef(null);
+  const wallRef = useRef(null);
+  const row1Ref = useRef(null);
+  const row2Ref = useRef(null);
+  const row3Ref = useRef(null);
+  const headlineRef = useRef(null);
+  const trackReadoutRef = useRef(null);
+  const progressBarRef = useRef(null);
 
   const { activeVinylId, setActiveVinylId } = useCafeStore();
   const activeTile =
@@ -35,32 +35,35 @@ export const VinylWallHero: React.FC = () => {
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      // Stagger entrance of the checkerboard wall tiles
-      gsap.from('.js-wall-tile', {
-        scale: 0.92,
-        opacity: 0,
-        y: 12,
-        duration: 0.5,
-        stagger: { amount: 0.4, from: 'center' },
-        ease: 'power3.out',
-      });
+      gsap.fromTo(
+        '.js-wall-tile',
+        { scale: 0.95, y: 8 },
+        {
+          scale: 1,
+          y: 0,
+          duration: 0.45,
+          stagger: { amount: 0.3, from: 'center' },
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
 
       // Desktop & Tablet (min-width: 768px): GSAP Pinned Horizontal Scroll Wall
       mm.add('(min-width: 768px)', () => {
-        const getDistance = (rowEl: HTMLDivElement | null) => {
-          if (!rowEl) return -600;
-          const delta = rowEl.scrollWidth - window.innerWidth + 120;
-          return -Math.max(320, delta);
+        const getDistance = (rowEl) => {
+          if (!rowEl) return -520;
+          const delta = rowEl.scrollWidth - window.innerWidth + 100;
+          return -Math.max(260, delta);
         };
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top 64px',
-            end: '+=2200',
+            end: '+=1150',
             pin: true,
             anticipatePin: 1,
-            scrub: 1,
+            scrub: 0.85,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const step = Math.min(8, Math.max(1, Math.floor(self.progress * 8) + 1));
@@ -76,7 +79,6 @@ export const VinylWallHero: React.FC = () => {
           },
         });
 
-        // Multi-layer row-by-row horizontal parallax speeds (1.0x, 0.85x, 1.15x)
         tl.to(
           row1Ref.current,
           { x: () => getDistance(row1Ref.current) * 1.0, ease: 'none' },
@@ -94,7 +96,6 @@ export const VinylWallHero: React.FC = () => {
           )
           .to('.js-vinyl-spin-scroll', { rotation: 720, ease: 'none' }, 0);
 
-        // Giant Headline Variable Font Stretch + Kinetic Counter-Drift
         if (headlineRef.current) {
           tl.fromTo(
             headlineRef.current,
@@ -105,7 +106,6 @@ export const VinylWallHero: React.FC = () => {
         }
       });
 
-      // Mobile (< 768px): No pinning; gentle non-blocking scroll parallax
       mm.add('(max-width: 767px)', () => {
         gsap.to('.js-vinyl-spin-scroll', {
           rotation: 360,
@@ -120,7 +120,6 @@ export const VinylWallHero: React.FC = () => {
       });
     }, heroRef);
 
-    // Subtle pointer tilt on fine-pointer desktop (>= 1024px)
     const wallEl = wallRef.current;
     const isDesktopPointer = window.matchMedia(
       '(hover: hover) and (pointer: fine) and (min-width: 1024px)'
@@ -135,7 +134,7 @@ export const VinylWallHero: React.FC = () => {
 
     const yTo = gsap.quickTo(wallEl, 'y', { duration: 0.5, ease: 'power3.out' });
 
-    const handlePointerMove = (e: PointerEvent) => {
+    const handlePointerMove = (e) => {
       const rect = wallEl.getBoundingClientRect();
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
       yTo(ny * -8);
@@ -157,7 +156,7 @@ export const VinylWallHero: React.FC = () => {
     };
   }, []);
 
-  const renderRow = (tiles: typeof row1, ref: React.RefObject<HTMLDivElement | null>) => (
+  const renderRow = (tiles, ref) => (
     <div ref={ref} className={styles.tileRow}>
       {tiles.map((tile) => {
         const isSpinning = tile.kind === 'vinyl' && activeVinylId === tile.id;
@@ -225,7 +224,7 @@ export const VinylWallHero: React.FC = () => {
       <div className={`container ${styles.headlineArea}`}>
         <div className={styles.headlineRow}>
           <h1 ref={headlineRef} className={styles.heroTitle}>
-            WE SERVE <span className={styles.redWord}>90S</span>
+            WE SERVE <span className={styles.brandWord}>70 CAFE</span>
             <br />
             MEMORIES.
           </h1>
@@ -233,8 +232,9 @@ export const VinylWallHero: React.FC = () => {
           <div className={styles.heroRightCol}>
             <span className={styles.subBadge}>{CAFE_INFO.dietary.toUpperCase()} • BHILAI</span>
             <p className={styles.heroCaption}>
-              Scroll to glide through our 36-frame Vinyl &amp; Pure-Veg Gallery Wall. Click any
-              record to spin a 90s classic while sipping hot espresso affogato.
+              Scroll to glide through our 36-frame Vinyl &amp; Pure-Veg Gallery Wall at{' '}
+              <span className={styles.inlineBrand}>70 Cafe</span>. Click any record to spin a
+              classic while sipping hot espresso affogato.
             </p>
             <div className={styles.heroCtas}>
               <Link to="/menu" className={styles.primaryCta}>
@@ -243,9 +243,6 @@ export const VinylWallHero: React.FC = () => {
               <Link to="/reserve" className={styles.secondaryCta}>
                 BOOK YOUR TABLE
               </Link>
-              <a href="#cafe-360-tour" className={styles.secondaryCta}>
-                360° WALKTHROUGH ↓
-              </a>
             </div>
           </div>
         </div>
@@ -266,7 +263,7 @@ export const VinylWallHero: React.FC = () => {
             <span>GREEN GUITAR STAGE • LIVE ACOUSTIC &amp; MATCH NIGHTS</span>
           </div>
 
-          <a href="#cafe-360-tour" className={styles.scrollPrompt}>
+          <a href="#pinned-menu" className={styles.scrollPrompt}>
             <span>SCROLL TO PAN VINYL WALL</span>
             <ArrowDown size={15} />
           </a>

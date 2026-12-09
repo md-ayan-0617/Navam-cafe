@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EXPERIENCE_PILLARS } from '../../data/cafeData';
@@ -12,33 +12,31 @@ const WORDS = [
   { text: 'ZERO', tone: 'red' },
   { text: 'MEAT.', tone: 'red' },
   { text: 'PURE', tone: 'walnut' },
-  { text: '90S', tone: 'red' },
+  { text: '70 CAFE', tone: 'red' },
   { text: 'NOSTALGIA.', tone: 'walnut' },
 ];
 
-export const ManifestoSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const marqueeRef = useRef<HTMLDivElement>(null);
+export const ManifestoSection = () => {
+  const sectionRef = useRef(null);
+  const marqueeRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Effect 7: Scroll-Scrubbed Manifesto Fill
       gsap.to('.js-manifesto-fill', {
         clipPath: 'inset(0 0% 0 0)',
         stagger: 0.12,
         ease: 'none',
         scrollTrigger: {
           trigger: '.js-manifesto-trigger',
-          start: 'top 80%',
-          end: 'center 35%',
-          scrub: 0.7,
+          start: 'top 92%',
+          end: 'center 52%',
+          scrub: 0.6,
         },
       });
 
-      // Effect 9: Scroll-Velocity Skew Marquee
       if (marqueeRef.current) {
         const skewTo = gsap.quickTo(marqueeRef.current, 'skewX', {
           duration: 0.35,
@@ -68,7 +66,6 @@ export const ManifestoSection: React.FC = () => {
 
   return (
     <section ref={sectionRef} className={styles.section} aria-label="Cafe Manifesto">
-      {/* Effect 9: Scroll-Velocity Skew Marquee */}
       <div ref={marqueeRef} className={styles.marqueeBand}>
         <div className={styles.marqueeTrack}>
           <span>{marqueeText}</span>
@@ -78,9 +75,8 @@ export const ManifestoSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Effect 7: Scroll-Scrubbed Manifesto Fill */}
       <div className={`container ${styles.manifestoWrap} js-manifesto-trigger`}>
-        <div className={styles.kicker}>04 / THE 90&apos;S CAFE MANIFESTO</div>
+        <div className={styles.kicker}>04 / 70 CAFE MANIFESTO</div>
         <h2 className={styles.statement}>
           {WORDS.map((w, idx) => (
             <span key={idx} className={styles.wordOutline}>

@@ -1,8 +1,7 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from './NotFoundPage.module.css';
 
-export const NotFoundPage: React.FC = () => {
+export const NotFoundPage = () => {
   return (
     <section className={styles.page}>
       <div className={styles.card}>

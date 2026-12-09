@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,26 +8,31 @@ import styles from './ReviewsSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const ReviewsSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+export const ReviewsSection = () => {
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.js-review-card', {
-        y: 24,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.js-review-card',
+        { y: 18 },
+        {
+          y: 0,
+          duration: 0.45,
+          stagger: 0.05,
+          ease: 'power3.out',
+          immediateRender: false,
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -78,7 +83,6 @@ export const ReviewsSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Practical Info & Amenities Strip */}
         <div className={styles.amenitiesBar}>
           <div className={styles.amenitiesTitle}>
             PRACTICAL INFO &amp; AMENITIES • {CAFE_INFO.timings.toUpperCase()}

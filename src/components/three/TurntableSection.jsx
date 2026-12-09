@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Disc3 } from 'lucide-react';
@@ -9,7 +9,25 @@ gsap.registerPlugin(ScrollTrigger);
 
 const TurntableCanvas = lazy(() => import('./TurntableCanvas'));
 
-const TurntableFallback: React.FC = () => (
+class CanvasErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+const TurntableFallback = () => (
   <div className={styles.fallbackBox}>
     <svg viewBox="0 0 240 160" style={{ width: 220, height: 'auto', marginBottom: '0.75rem' }}>
       <rect x="20" y="20" width="200" height="120" rx="8" fill="#6E4730" stroke="#F2EFE9" strokeWidth="3" />
@@ -21,21 +39,21 @@ const TurntableFallback: React.FC = () => (
       <circle cx="184" cy="36" r="10" fill="#2A2826" stroke="#F2EFE9" strokeWidth="2" />
     </svg>
     <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
-      THE 90&apos;S CAFE — SIDE A ANALOG TURNTABLE
+      70 CAFE — SIDE A ANALOG TURNTABLE
     </div>
   </div>
 );
 
-export const TurntableSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const shellRef = useRef<HTMLDivElement>(null);
+export const TurntableSection = () => {
+  const sectionRef = useRef(null);
+  const shellRef = useRef(null);
   const scrollProgress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
 
   const [hasEntered, setHasEntered] = useState(false);
   const [isInView, setIsInView] = useState(true);
-  const [plinthFinish, setPlinthFinish] = useState<'walnut' | 'black'>('walnut');
-  const [rpm, setRpm] = useState<33 | 45>(33);
+  const [plinthFinish, setPlinthFinish] = useState('walnut');
+  const [rpm, setRpm] = useState(33);
   const [trackIndex, setTrackIndex] = useState(0);
 
   const activeTrack = TURNTABLE_TRACKS[trackIndex] ?? TURNTABLE_TRACKS[0];
@@ -75,7 +93,7 @@ export const TurntableSection: React.FC = () => {
     };
   }, []);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     pointer.current = {
       x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -99,7 +117,6 @@ export const TurntableSection: React.FC = () => {
               pressing. Click the deck controls below to swap speed, plinth finish, or vinyl track.
             </p>
 
-            {/* Compact 3-Track Selector */}
             <div className={styles.trackSelector} role="radiogroup" aria-label="Select vinyl track">
               {TURNTABLE_TRACKS.map((tr, idx) => (
                 <button
@@ -119,7 +136,6 @@ export const TurntableSection: React.FC = () => {
               ))}
             </div>
 
-            {/* Interactive Deck Controls */}
             <div className={styles.specs}>
               <button
                 type="button"
@@ -138,7 +154,9 @@ export const TurntableSection: React.FC = () => {
 
               <div className={styles.specBox}>
                 <div className={styles.specLabel}>CENTER LABEL</div>
-                <div className={styles.specVal}>THE 90&apos;S CAFE — SIDE A</div>
+                <div className={styles.specVal} style={{ fontFamily: 'var(--font-brand)' }}>
+                  70 CAFE — SIDE A
+                </div>
               </div>
 
               <button
@@ -177,16 +195,18 @@ export const TurntableSection: React.FC = () => {
             </div>
 
             {hasEntered ? (
-              <Suspense fallback={<TurntableFallback />}>
-                <TurntableCanvas
-                  scrollProgress={scrollProgress}
-                  pointer={pointer}
-                  plinthFinish={plinthFinish}
-                  rpm={rpm}
-                  activeTrack={activeTrack}
-                  isInView={isInView}
-                />
-              </Suspense>
+              <CanvasErrorBoundary fallback={<TurntableFallback />}>
+                <Suspense fallback={<TurntableFallback />}>
+                  <TurntableCanvas
+                    scrollProgress={scrollProgress}
+                    pointer={pointer}
+                    plinthFinish={plinthFinish}
+                    rpm={rpm}
+                    activeTrack={activeTrack}
+                    isInView={isInView}
+                  />
+                </Suspense>
+              </CanvasErrorBoundary>
             ) : (
               <TurntableFallback />
             )}

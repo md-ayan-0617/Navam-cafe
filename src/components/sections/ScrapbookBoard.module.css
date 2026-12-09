@@ -1,228 +1,488 @@
 .section {
-  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
-  background: var(--bg-secondary);
-  border-bottom: 3px solid var(--border-ink);
+  padding: clamp(64px, 9vw, 128px) 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 }
 
-.topBar {
+.headerRow {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 1.2rem;
-  margin-bottom: 1.75rem;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .kicker {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: clamp(0.72rem, 1.5vw, 0.85rem);
   color: var(--accent-red);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   margin-bottom: 0.45rem;
 }
 
 .title {
   font-family: var(--font-display);
-  font-variation-settings: 'wdth' 105, 'wght' 900;
-  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-size: clamp(1.85rem, 5.5vw, 4.1rem);
   line-height: 0.96;
-  text-transform: uppercase;
+  max-width: 18ch;
+  overflow-wrap: break-word;
 }
 
-.resetBtn {
+.subtitle {
+  margin-top: 0.85rem;
+  font-size: clamp(0.92rem, 2vw, 1rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 58ch;
+}
+
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modeTabs {
+  display: inline-flex;
+  border: 2px solid #141414;
+  background: var(--bg-card);
+  box-shadow: 3px 3px 0 #141414;
+}
+
+.modeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  cursor: pointer;
+}
+
+.modeBtn + .modeBtn {
+  border-left: 2px solid #141414;
+}
+
+.modeActive {
+  background: #141414;
+  color: #f2efe9;
+}
+
+.actionGroup {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.actionBtn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.65rem 1rem;
+  padding: 0.65rem 0.95rem;
   min-height: 44px;
-  border: 2.5px solid var(--border-ink);
+  border: 2px solid #141414;
   background: var(--bg-card);
-  box-shadow: var(--shadow-ink);
+  color: var(--text-primary);
+  box-shadow: 3px 3px 0 #141414;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.actionBtn:hover {
+  background: var(--accent-red);
+  color: #f2efe9;
+  transform: translateY(-2px);
+}
+
+/* Warm Walnut-Framed Pinboard Surface */
+.pinboard {
+  position: relative;
+  border: 5px solid #141414;
+  box-shadow: 8px 8px 0 #141414;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(229, 154, 60, 0.12), transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(217, 56, 41, 0.1), transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 44px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 44px
+    ),
+    linear-gradient(155deg, #271b14 0%, #3b261b 52%, #1d140f 100%);
+  padding: 1.5rem 1.5rem 4rem;
+}
+
+.pinboardFreeMode {
+  min-height: 750px;
+  overflow: hidden;
+}
+
+.pinboardGridMode {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  padding: 2rem 2rem 4.75rem;
+}
+
+.photoPrint {
+  position: relative;
+  background: #faf7f0;
+  color: #141414;
+  border: 3px solid #141414;
+  box-shadow: 7px 7px 0 rgba(17, 17, 17, 0.85);
+  padding: 0.75rem 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pinboardFreeMode .photoPrint {
+  position: absolute;
+  width: 315px;
+}
+
+.pinboardGridMode .photoPrint {
+  position: relative;
+  width: 100%;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+.photoPrint:hover {
+  box-shadow: 10px 10px 0 #d93829;
+}
+
+.tapeStrip {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 20px;
+  opacity: 0.92;
+  border: 2px solid #141414;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.photoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2px solid #141414;
+  background: #141414;
+}
+
+.photoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.photoPrint:hover .photoImg {
+  transform: scale(1.04);
+}
+
+.photoTag {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #f2efe9;
+  padding: 0.22rem 0.45rem;
+  border: 1.5px solid #141414;
+  letter-spacing: 0.05em;
+}
+
+.zoomBadge {
+  position: absolute;
+  bottom: 0.55rem;
+  right: 0.55rem;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 17, 17, 0.85);
+  color: #f2efe9;
+  border: 1.5px solid #f2efe9;
   cursor: pointer;
 }
 
-.resetBtn:hover {
-  background: var(--malgudi-red);
-  color: #ffffff;
+.printBody {
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
 }
 
-.boardSurface {
-  position: relative;
-  width: 100%;
-  min-height: 520px;
-  border: 3px solid var(--border-ink);
-  box-shadow: var(--shadow-ink);
-  background-color: var(--bg-primary);
-  background-image:
-    linear-gradient(rgba(24, 24, 24, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24, 24, 24, 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-  overflow: hidden;
-  touch-action: none;
+.printMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.boardHint {
-  position: absolute;
-  bottom: 1rem;
-  right: 1rem;
+.printStamp {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  background: #141414;
-  color: #f2efe9;
-  padding: 0.35rem 0.7rem;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.scrapItem {
-  position: absolute;
-  cursor: grab;
-  user-select: none;
-  will-change: transform;
-}
-
-.scrapItem:active {
-  cursor: grabbing;
-}
-
-/* Polaroid Frame */
-.polaroid {
-  width: 220px;
-  background: #faf8f4;
-  color: #141414;
-  border: 3px solid #141414;
-  padding: 0.65rem 0.65rem 0.95rem;
-  box-shadow: 6px 8px 0 rgba(20, 20, 20, 0.85);
-}
-
-.polaroidPhoto {
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
-  border: 2px solid #141414;
-  background: #181818;
-  margin-bottom: 0.6rem;
-}
-
-.scrapTag {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  color: #d93829;
-  letter-spacing: 0.08em;
+  color: var(--malgudi-red);
+  letter-spacing: 0.06em;
 }
 
-.scrapTitle {
+.printTitle {
   font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 900;
-  margin: 0.15rem 0;
+  font-size: 1.04rem;
+  line-height: 1.08;
+  font-weight: 800;
 }
 
-.scrapCaption {
-  font-size: 0.74rem;
-  line-height: 1.35;
+.printCaption {
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: #3f3b35;
 }
 
-/* Cassette Sticker */
-.cassette {
-  width: 245px;
-  background: #181818;
-  color: #f2efe9;
-  border: 3px solid #141414;
-  padding: 0.85rem;
-  box-shadow: 6px 8px 0 rgba(20, 20, 20, 0.75);
-}
-
-.cassetteTapeStrip {
-  background: #e59a3c;
-  color: #141414;
-  padding: 0.55rem;
-  border: 2px solid #141414;
-  margin-bottom: 0.5rem;
-}
-
-.cassetteSpools {
+.printFooter {
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1.5px dashed rgba(20, 20, 20, 0.25);
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #555049;
 }
 
-.spool {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 3px dashed #141414;
-  background: #faf8f4;
+.viewPrompt {
+  color: #141414;
+  font-weight: 700;
 }
 
-/* Malgudi Train Ticket */
-.ticket {
-  width: 235px;
-  background: #f3e4c6;
-  color: #181818;
-  border: 2.5px dashed #141414;
-  padding: 0.9rem;
-  box-shadow: 5px 7px 0 rgba(20, 20, 20, 0.8);
+.boardFooterBadge {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #efe8db;
+  background: rgba(17, 17, 17, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.48rem 0.85rem;
 }
 
-/* Pure Veg Stamp */
-.stamp {
-  width: 195px;
-  background: #1e5641;
-  color: #f2efe9;
+/* Lightbox Modal */
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(12, 11, 10, 0.82);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.lightboxCard {
+  position: relative;
+  width: min(940px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #faf7f0;
+  color: #141414;
   border: 4px solid #141414;
-  padding: 1rem;
-  border-radius: 50%;
-  aspect-ratio: 1 / 1;
+  box-shadow: 10px 10px 0 #d93829;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #141414;
+  color: #f2efe9;
+  border: 2px solid #f2efe9;
+  cursor: pointer;
+}
+
+.lightboxMedia {
+  background: #141414;
+  border-right: 3px solid #141414;
+  display: flex;
+}
+
+.lightboxImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightboxInfo {
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lightboxKicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding-right: 2.5rem;
+}
+
+.lightboxTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.02;
+}
+
+.lightboxDesc {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #3f3b35;
+}
+
+.lightboxNote {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.75rem 0.9rem;
+  background: #efeae0;
+  border: 2px solid #141414;
+}
+
+.lightboxActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: 5px 6px 0 #141414;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed rgba(20, 20, 20, 0.2);
+}
+
+.lightboxNav {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #fff;
+  color: #141414;
+  border: 2px solid #141414;
+  cursor: pointer;
+}
+
+.reserveLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--malgudi-red);
+  color: #f2efe9;
+  border: 2px solid #141414;
+  box-shadow: 3px 3px 0 #141414;
+}
+
+@media (max-width: 1180px) {
+  .pinboardFreeMode .photoPrint {
+    width: 280px;
+  }
 }
 
 @media (max-width: 1023px) {
-  .resetBtn,
-  .boardHint {
+  .modeTabs,
+  .actionGroup {
     display: none;
   }
-  .boardSurface {
+
+  .pinboard,
+  .pinboardFreeMode,
+  .pinboardGridMode {
     min-height: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    padding: 1rem;
-    touch-action: auto;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem 4.25rem;
+    overflow: visible;
   }
-  .scrapItem {
-    position: static;
-    cursor: default;
-    display: flex;
-    align-items: stretch;
-  }
-  .polaroid,
-  .cassette,
-  .ticket {
+
+  .pinboardFreeMode .photoPrint,
+  .pinboardGridMode .photoPrint {
+    position: relative !important;
     width: 100%;
-    box-shadow: 4px 4px 0 #141414;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
   }
-  .stamp {
-    width: 100%;
-    max-width: 210px;
-    margin: auto;
+
+  .lightboxCard {
+    grid-template-columns: 1fr;
+  }
+
+  .lightboxMedia {
+    border-right: none;
+    border-bottom: 3px solid #141414;
   }
 }
 
-@media (max-width: 480px) {
-  .boardSurface {
+@media (max-width: 600px) {
+  .pinboard,
+  .pinboardFreeMode,
+  .pinboardGridMode {
     grid-template-columns: 1fr;
+    gap: 1.35rem;
+    padding: 1.35rem 1rem 4.5rem;
+  }
+
+  .boardFooterBadge {
+    font-size: 0.65rem;
+    padding: 0.45rem 0.65rem;
   }
 }

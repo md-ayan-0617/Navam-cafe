@@ -1,14 +1,13 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
-import type { TurntableTrack } from '../../data/cafeData';
 
-function createWoodTextures(): { map: THREE.CanvasTexture; bumpMap: THREE.CanvasTexture } {
+function createWoodTextures() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 512;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d');
 
   ctx.fillStyle = '#6E4730';
   ctx.fillRect(0, 0, 512, 512);
@@ -34,19 +33,19 @@ function createWoodTextures(): { map: THREE.CanvasTexture; bumpMap: THREE.Canvas
   return { map, bumpMap };
 }
 
-function createVinylGrooveTexture(): THREE.CanvasTexture {
+function createVinylGrooveTexture() {
   const size = 1024;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d');
   const cx = size / 2;
 
   ctx.fillStyle = '#808080';
   ctx.fillRect(0, 0, size, size);
 
   for (let r = 185; r < 496; r += 2.2) {
-    const band = Math.sin(r * 0.16) * 22 + ((r % 36 < 4) ? -32 : 0);
+    const band = Math.sin(r * 0.16) * 22 + (r % 36 < 4 ? -32 : 0);
     const v = Math.max(40, Math.min(220, Math.round(135 + band)));
     ctx.strokeStyle = `rgb(${v},${v},${v})`;
     ctx.lineWidth = 1.2;
@@ -60,11 +59,11 @@ function createVinylGrooveTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createStrobeTexture(): THREE.CanvasTexture {
+function createStrobeTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 32;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d');
 
   ctx.fillStyle = '#D4D4D8';
   ctx.fillRect(0, 0, 512, 32);
@@ -81,19 +80,17 @@ function createStrobeTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createCenterLabelTexture(track: TurntableTrack, rpm: 33 | 45): THREE.CanvasTexture {
+function createCenterLabelTexture(track, rpm) {
   const size = 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d');
   const cx = size / 2;
 
-  // Malgudi Postbox Red background
   ctx.fillStyle = '#D93829';
   ctx.fillRect(0, 0, size, size);
 
-  // Cream concentric rings
   ctx.strokeStyle = '#F2EFE9';
   ctx.lineWidth = 5;
   ctx.beginPath();
@@ -107,28 +104,24 @@ function createCenterLabelTexture(track: TurntableTrack, rpm: 33 | 45): THREE.Ca
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Cream center band
   ctx.fillStyle = '#F2EFE9';
   ctx.fillRect(36, 212, 440, 88);
 
-  // Brand top arc text
   ctx.fillStyle = '#F2EFE9';
-  ctx.font = 'bold 24px "Space Mono", monospace';
+  ctx.font = 'bold 28px "Righteous", "Bungee", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText("THE 90'S CAFE • SIDE A", cx, 118);
+  ctx.fillText('70 CAFE • SIDE A', cx, 118);
 
   ctx.font = 'bold 17px "Space Mono", monospace';
   ctx.fillStyle = '#FFE4A0';
   ctx.fillText('BHILAI • 100% PURE VEG', cx, 152);
 
-  // Track title inside cream band
   ctx.fillStyle = '#141414';
   ctx.font = 'bold 18px "Space Mono", monospace';
   ctx.fillText(`${track.shortNo} • ${rpm === 33 ? '33⅓' : '45'} RPM`, cx, 244);
   ctx.font = 'bold 21px sans-serif';
   ctx.fillText(track.title, cx, 276);
 
-  // Bottom tracklist lines
   ctx.fillStyle = '#F2EFE9';
   ctx.font = '15px "Space Mono", monospace';
   ctx.fillText('01 MALGUDI  •  02 CHAI  •  03 UNPLUGGED', cx, 355);
@@ -142,30 +135,22 @@ function createCenterLabelTexture(track: TurntableTrack, rpm: 33 | 45): THREE.Ca
   return tex;
 }
 
-interface TurntableMeshProps {
-  scrollProgress: React.MutableRefObject<number>;
-  pointer: React.MutableRefObject<{ x: number; y: number }>;
-  plinthFinish: 'walnut' | 'black';
-  rpm: 33 | 45;
-  activeTrack: TurntableTrack;
-}
-
-const TurntableAssembly: React.FC<TurntableMeshProps> = ({
+const TurntableAssembly = ({
   scrollProgress,
   pointer,
   plinthFinish,
   rpm,
   activeTrack,
 }) => {
-  const rootRef = useRef<THREE.Group>(null);
-  const platterGroupRef = useRef<THREE.Group>(null);
-  const discGroupRef = useRef<THREE.Group>(null);
-  const labelRef = useRef<THREE.Mesh>(null);
-  const armAssemblyRef = useRef<THREE.Group>(null);
-  const armDropRef = useRef<THREE.Group>(null);
-  const cassetteGroupRef = useRef<THREE.Group>(null);
-  const reelLeftRef = useRef<THREE.Mesh>(null);
-  const reelRightRef = useRef<THREE.Mesh>(null);
+  const rootRef = useRef(null);
+  const platterGroupRef = useRef(null);
+  const discGroupRef = useRef(null);
+  const labelRef = useRef(null);
+  const armAssemblyRef = useRef(null);
+  const armDropRef = useRef(null);
+  const cassetteGroupRef = useRef(null);
+  const reelLeftRef = useRef(null);
+  const reelRightRef = useRef(null);
 
   const woodTex = useMemo(() => createWoodTextures(), []);
   const grooveTex = useMemo(() => createVinylGrooveTexture(), []);
@@ -176,14 +161,13 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
     [activeTrack, rpm]
   );
 
-  // S-shaped curved brushed chrome tonearm geometry
   const sArmGeometry = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0, -0.26), // Rear counterweight tail
-      new THREE.Vector3(0, 0.01, 0), // Gimbal pivot center
-      new THREE.Vector3(-0.08, 0.02, 0.48), // Outward S curve
-      new THREE.Vector3(-0.34, 0.01, 0.98), // Inward S curve
-      new THREE.Vector3(-0.56, -0.01, 1.38), // Headshell collar
+      new THREE.Vector3(0, 0, -0.26),
+      new THREE.Vector3(0, 0.01, 0),
+      new THREE.Vector3(-0.08, 0.02, 0.48),
+      new THREE.Vector3(-0.34, 0.01, 0.98),
+      new THREE.Vector3(-0.56, -0.01, 1.38),
     ]);
     return new THREE.TubeGeometry(curve, 36, 0.026, 16, false);
   }, []);
@@ -222,7 +206,6 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
 
     if (discGroupRef.current) {
       discGroupRef.current.rotation.y -= delta * speedFactor * (0.7 + p * 0.6);
-      // Scroll elevates the vinyl slightly for layered 3D inspection
       const targetY = 0.25 + Math.max(0, p - 0.45) * 0.28;
       discGroupRef.current.position.y = THREE.MathUtils.lerp(
         discGroupRef.current.position.y,
@@ -240,7 +223,6 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
       );
     }
 
-    // Scroll-driven S-Arm swing inward + needle drop onto outer groove
     if (armAssemblyRef.current && armDropRef.current) {
       const engage = THREE.MathUtils.clamp(p * 1.45, 0, 1);
       const targetSwingY = THREE.MathUtils.lerp(0.42, -0.06, engage);
@@ -257,7 +239,6 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
       );
     }
 
-    // Subtle cassette elevation + spinning tape reels
     if (cassetteGroupRef.current) {
       const casTargetY = 0.23 + Math.max(0, p - 0.5) * 0.18;
       cassetteGroupRef.current.position.y = THREE.MathUtils.lerp(
@@ -276,7 +257,6 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
 
   return (
     <group ref={rootRef} position={[0, -0.22, 0]}>
-      {/* 4 Shock-Absorbing Rubber & Chrome Isolation Feet */}
       {[
         [-1.92, -0.21, -1.42],
         [1.92, -0.21, -1.42],
@@ -295,7 +275,6 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
         </group>
       ))}
 
-      {/* Beveled Main Plinth Chassis (Walnut Wood or Matte Stage Black) */}
       <mesh castShadow receiveShadow position={[0, 0, 0]}>
         <boxGeometry args={[4.45, 0.34, 3.45]} />
         <meshStandardMaterial
@@ -308,26 +287,22 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
         />
       </mesh>
 
-      {/* Recessed Brushed Dark Anodized Aluminum Top Deck */}
       <mesh receiveShadow position={[0, 0.175, 0]}>
         <boxGeometry args={[4.18, 0.025, 3.18]} />
         <meshStandardMaterial color="#1C1C1E" roughness={0.36} metalness={0.78} />
       </mesh>
 
-      {/* Metallic Strobe Platter */}
       <group ref={platterGroupRef} position={[-0.36, 0.21, 0]}>
         <mesh castShadow receiveShadow>
           <cylinderGeometry args={[1.42, 1.46, 0.065, 64]} />
           <meshStandardMaterial map={strobeTex} color="#D4D4D8" roughness={0.26} metalness={0.88} />
         </mesh>
-        {/* Felt Slipmat */}
         <mesh position={[0, 0.035, 0]}>
           <cylinderGeometry args={[1.34, 1.34, 0.008, 64]} />
           <meshStandardMaterial color="#1F1D1B" roughness={0.92} />
         </mesh>
       </group>
 
-      {/* 12-Inch Glossy Black Vinyl Record with Procedural Concentric Grooves */}
       <group ref={discGroupRef} position={[-0.36, 0.25, 0]}>
         <mesh castShadow receiveShadow>
           <cylinderGeometry args={[1.34, 1.34, 0.026, 72]} />
@@ -343,22 +318,18 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
           />
         </mesh>
 
-        {/* Custom Printed Malgudi Red & Cream Center Label */}
         <mesh ref={labelRef} position={[0, 0.021, 0]}>
           <cylinderGeometry args={[0.46, 0.46, 0.008, 48]} />
           <meshStandardMaterial map={labelTex} roughness={0.55} metalness={0.05} />
         </mesh>
 
-        {/* Brushed Steel Center Spindle */}
         <mesh position={[0, 0.07, 0]}>
           <cylinderGeometry args={[0.036, 0.036, 0.14, 24]} />
           <meshStandardMaterial color="#E4E4E7" roughness={0.18} metalness={0.95} />
         </mesh>
       </group>
 
-      {/* Articulated S-Shaped Brushed Chrome Tonearm Assembly */}
       <group position={[1.42, 0.2, -0.96]}>
-        {/* Gimbal Pivot Base Collar */}
         <mesh position={[0, 0.04, 0]}>
           <cylinderGeometry args={[0.22, 0.25, 0.08, 32]} />
           <meshStandardMaterial color="#27272A" roughness={0.3} metalness={0.85} />
@@ -368,27 +339,22 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
           <meshStandardMaterial color="#D4D4D8" roughness={0.2} metalness={0.92} />
         </mesh>
 
-        {/* Cueing Lever */}
         <mesh position={[0.2, 0.09, 0.1]} rotation={[0, 0, -0.35]}>
           <cylinderGeometry args={[0.014, 0.014, 0.18, 12]} />
           <meshStandardMaterial color="#D4D4D8" metalness={0.9} roughness={0.2} />
         </mesh>
 
-        {/* Swinging & Dropping Arm Pivot */}
         <group ref={armAssemblyRef} position={[0, 0.17, 0]}>
           <group ref={armDropRef}>
-            {/* S-Shaped Brushed Chrome Wand */}
             <mesh geometry={sArmGeometry} castShadow>
               <meshStandardMaterial color="#E4E4E7" roughness={0.18} metalness={0.95} />
             </mesh>
 
-            {/* Rear Cylindrical Counterweight */}
             <mesh position={[0, 0, -0.24]} rotation={[Math.PI / 2, 0, 0]}>
               <cylinderGeometry args={[0.075, 0.075, 0.14, 24]} />
               <meshStandardMaterial color="#A1A1AA" roughness={0.24} metalness={0.9} />
             </mesh>
 
-            {/* Angled Headshell & Red-Tipped Stylus Cartridge */}
             <group position={[-0.58, -0.015, 1.42]} rotation={[0, -0.42, 0]}>
               <mesh castShadow>
                 <boxGeometry args={[0.12, 0.045, 0.24]} />
@@ -398,7 +364,6 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
                 <boxGeometry args={[0.09, 0.045, 0.14]} />
                 <meshStandardMaterial color="#D93829" roughness={0.38} metalness={0.25} />
               </mesh>
-              {/* Tiny Needle Stylus Tip */}
               <mesh position={[0, -0.065, 0.09]} rotation={[Math.PI, 0, 0]}>
                 <coneGeometry args={[0.012, 0.03, 12]} />
                 <meshStandardMaterial color="#F4F4F5" metalness={0.95} roughness={0.1} />
@@ -408,19 +373,12 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
         </group>
       </group>
 
-      {/* Tactile Deck Controls: Knurled Knob, Glowing Power LED, 33/45 RPM Switch */}
       <group position={[-1.78, 0.19, 1.18]}>
-        {/* Glowing Warm Tungsten Power LED */}
         <mesh position={[0, 0.015, -0.22]}>
           <sphereGeometry args={[0.032, 16, 16]} />
-          <meshStandardMaterial
-            color="#FFB800"
-            emissive="#FFB800"
-            emissiveIntensity={2.4}
-          />
+          <meshStandardMaterial color="#FFB800" emissive="#FFB800" emissiveIntensity={2.4} />
         </mesh>
 
-        {/* 33 / 45 RPM Toggle Switch */}
         <mesh position={[0.24, 0.025, -0.22]} rotation={[rpm === 45 ? -0.35 : 0.35, 0, 0]}>
           <cylinderGeometry args={[0.016, 0.016, 0.09, 12]} />
           <meshStandardMaterial color="#E4E4E7" metalness={0.95} roughness={0.18} />
@@ -430,16 +388,13 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
           <meshStandardMaterial color="#52525B" metalness={0.8} roughness={0.3} />
         </mesh>
 
-        {/* Knurled Silver Pitch / Volume Rotary Knob */}
         <mesh position={[0.12, 0.05, 0.06]} castShadow>
           <cylinderGeometry args={[0.11, 0.12, 0.1, 32]} />
           <meshStandardMaterial color="#D4D4D8" metalness={0.9} roughness={0.22} />
         </mesh>
       </group>
 
-      {/* Realistic 90s Transparent-Shell Audio Cassette Prop */}
       <group ref={cassetteGroupRef} position={[1.48, 0.23, 0.96]} rotation={[0, -0.34, 0]}>
-        {/* Smoked Translucent Polycarbonate Shell */}
         <mesh castShadow>
           <boxGeometry args={[0.96, 0.11, 0.6]} />
           <meshPhysicalMaterial
@@ -451,17 +406,14 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
             clearcoat={0.9}
           />
         </mesh>
-        {/* Inner Magnetic Tape Dark Ribbon Core */}
         <mesh position={[0, 0.005, 0]}>
           <boxGeometry args={[0.74, 0.06, 0.32]} />
           <meshStandardMaterial color="#141312" roughness={0.7} />
         </mesh>
-        {/* Warm Cream & Amber Top Label Strip */}
         <mesh position={[0, 0.058, -0.14]}>
           <boxGeometry args={[0.84, 0.008, 0.22]} />
           <meshStandardMaterial color="#E59A3C" roughness={0.5} />
         </mesh>
-        {/* Visible White Magnetic Tape Spools */}
         <mesh ref={reelLeftRef} position={[-0.2, 0.058, 0.06]}>
           <cylinderGeometry args={[0.075, 0.075, 0.02, 18]} />
           <meshStandardMaterial color="#F2EFE9" roughness={0.4} />
@@ -475,16 +427,7 @@ const TurntableAssembly: React.FC<TurntableMeshProps> = ({
   );
 };
 
-interface TurntableCanvasProps {
-  scrollProgress: React.MutableRefObject<number>;
-  pointer: React.MutableRefObject<{ x: number; y: number }>;
-  plinthFinish: 'walnut' | 'black';
-  rpm: 33 | 45;
-  activeTrack: TurntableTrack;
-  isInView: boolean;
-}
-
-const TurntableCanvas: React.FC<TurntableCanvasProps> = ({
+const TurntableCanvas = ({
   scrollProgress,
   pointer,
   plinthFinish,
@@ -513,7 +456,6 @@ const TurntableCanvas: React.FC<TurntableCanvasProps> = ({
       <pointLight position={[-3.6, 2.2, 2.4]} intensity={1.15} color="#D93829" />
       <directionalLight position={[0, 4, -4]} intensity={0.75} color="#E59A3C" />
 
-      {/* Self-contained studio softbox reflections (zero external HDR network fetches) */}
       <Environment resolution={256}>
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer

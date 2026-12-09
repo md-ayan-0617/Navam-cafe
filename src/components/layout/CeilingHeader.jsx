@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Sun, Moon } from 'lucide-react';
 import { CAFE_INFO } from '../../data/cafeData';
 import { useCafeStore } from '../../store/useCafeStore';
 import styles from './CeilingHeader.module.css';
 
-export const CeilingHeader: React.FC = () => {
+export const CeilingHeader = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { nightMode, toggleNightMode } = useCafeStore();
 
@@ -25,7 +25,7 @@ export const CeilingHeader: React.FC = () => {
           <Link to="/" className={styles.brand} onClick={closeDrawer}>
             <span className={styles.vinylDot} aria-hidden="true" />
             <span className={styles.brandFull}>{CAFE_INFO.shortName}</span>
-            <span className={styles.brandShort}>THE 90&apos;S CAFE</span>
+            <span className={styles.brandShort}>70 CAFE</span>
           </Link>
           <span className={styles.openBadge} title={CAFE_INFO.timings}>
             <span className={styles.pulseDot} aria-hidden="true" />

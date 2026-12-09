@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,9 +7,9 @@ import styles from './StageFooter.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const StageFooter: React.FC = () => {
-  const footerRef = useRef<HTMLElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
+export const StageFooter = () => {
+  const footerRef = useRef(null);
+  const wordmarkRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,7 +82,7 @@ export const StageFooter: React.FC = () => {
               </li>
               <li>
                 <Link to="/vibe" className={styles.linkItem}>
-                  03 / VIBE & SCRAPBOOK
+                  03 / VIBE &amp; SCRAPBOOK
                 </Link>
               </li>
               <li>
@@ -137,12 +137,12 @@ export const StageFooter: React.FC = () => {
         {/* Effect 10: Giant Stretching Wordmark */}
         <div className={styles.wordmarkWrap}>
           <div ref={wordmarkRef} className={styles.giantWordmark}>
-            THE 90&apos;S CAFE <span>•</span> BHILAI
+            70 CAFE <span>•</span> BHILAI
           </div>
         </div>
 
         <div className={styles.bottomBar}>
-          <span>ता ना ना ताना ना ना ना... • WE SERVE 90S MEMORIES</span>
+          <span>ता ना ना ताना ना ना ना... • WE SERVE 70 CAFE MEMORIES</span>
           <span>{CAFE_INFO.coordinates}</span>
           <span>© {new Date().getFullYear()} {CAFE_INFO.name.toUpperCase()}</span>
         </div>

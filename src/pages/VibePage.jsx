@@ -1,22 +1,21 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Check } from 'lucide-react';
 import { CAFE_INFO, CELEBRATION_PACKAGES, FAQ_ITEMS } from '../data/cafeData';
-import { Cafe360Tour } from '../components/Cafe360Tour';
 import { LookbookSection } from '../components/sections/LookbookSection';
 import { AcousticStageSection } from '../components/sections/AcousticStageSection';
 import { ScrapbookBoard } from '../components/sections/ScrapbookBoard';
 import styles from './VibePage.module.css';
 
-export const VibePage: React.FC = () => {
-  const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+export const VibePage = () => {
+  const [openFaqId, setOpenFaqId] = useState(FAQ_ITEMS[0]?.id ?? null);
 
   return (
     <div className={styles.page}>
       <section className={styles.heroBand}>
         <div className="container">
-          <div className={styles.kicker}>INSIDE THE 90&apos;S CAFE • BHILAI</div>
-          <h1 className={styles.title}>THE 90S VIBE, LOOKBOOK &amp; HAPPENINGS.</h1>
+          <div className={styles.kicker}>INSIDE 70 CAFE • BHILAI</div>
+          <h1 className={styles.title}>THE 70 CAFE VIBE, LOOKBOOK &amp; HAPPENINGS.</h1>
           <p className={styles.lead}>
             From our 24-frame vinyl checkerboard wall and emerald-green acoustic stage to the
             hand-inked Malgudi railway station mural, quilted AC leather booths, and fairy-lit
@@ -25,19 +24,13 @@ export const VibePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Multi-Photo Editorial Lookbook (All 10 Photos) */}
       <LookbookSection
         kicker="EDITORIAL LOOKBOOK • 10 REAL SPACES & PLATES"
         title="AC LOUNGE, PATIO & KITCHEN POUR."
       />
 
-      {/* 360° Cafe Tour */}
-      <Cafe360Tour enablePin={false} />
-
-      {/* Weekly Happenings Schedule */}
       <AcousticStageSection />
 
-      {/* Celebrations & Private Dining Packages */}
       <section className={styles.packagesBand} aria-label="Celebrations and Private Dining">
         <div className="container">
           <div className={styles.kicker}>HOST YOUR CREW • PRIVATE DINING &amp; BIRTHDAYS</div>
@@ -71,10 +64,8 @@ export const VibePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Draggable 90s Scrapbook / Polaroid Grid */}
       <ScrapbookBoard />
 
-      {/* Comprehensive FAQ Accordion */}
       <section className={styles.faqBand} aria-label="Frequently Asked Questions">
         <div className="container">
           <div className={styles.kicker}>GOOD TO KNOW • KITCHEN &amp; BOOKING POLICY</div>

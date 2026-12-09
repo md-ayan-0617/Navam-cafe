@@ -1,25 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Html, OrbitControls } from '@react-three/drei';
-import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Compass, Eye, Navigation, RefreshCw } from 'lucide-react';
-import { CAFE_INFO, PANORAMA_VIEWS, type PanoramaView } from '../data/cafeData';
+import { CAFE_INFO, PANORAMA_VIEWS } from '../data/cafeData';
 import styles from './Cafe360Tour.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface SphereSceneProps {
-  view: PanoramaView;
-  scrollProgressRef: React.MutableRefObject<number>;
-  angleTextRef: React.MutableRefObject<HTMLSpanElement | null>;
-  onTextureReady: () => void;
-  onTextureError: () => void;
-}
-
-const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
+const PanoramaSphereScene = ({
   view,
   scrollProgressRef,
   angleTextRef,
@@ -27,8 +18,8 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
   onTextureError,
 }) => {
   const { camera } = useThree();
-  const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [texture, setTexture] = useState<THREE.Texture | null>(null);
+  const controlsRef = useRef(null);
+  const [texture, setTexture] = useState(null);
   const lastScrollAngleRef = useRef(0);
   const isUserDraggingRef = useRef(false);
 
@@ -86,8 +77,6 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
     const targetScrollAngle = scrollProgressRef.current * Math.PI * 2;
     const scrollDelta = targetScrollAngle - lastScrollAngleRef.current;
 
-    // Strict Left-to-Right (L -> R) pan:
-    // Idle auto-drift (+0.08 rad/s visual L->R) + GSAP ScrollTrigger 360deg L->R sweep
     const autoDrift = isUserDraggingRef.current ? 0 : deltaTime * 0.08;
     const totalStep = scrollDelta + autoDrift;
 
@@ -134,7 +123,6 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
         </mesh>
       )}
 
-      {/* Interactive 3D Floating Hotspots */}
       {texture &&
         view.hotspots.map((hs) => (
           <Html key={hs.id} position={hs.position} center distanceFactor={280}>
@@ -148,20 +136,16 @@ const PanoramaSphereScene: React.FC<SphereSceneProps> = ({
   );
 };
 
-interface Cafe360TourProps {
-  enablePin?: boolean;
-}
-
-export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const iframeTiltRef = useRef<HTMLDivElement>(null);
-  const vhsFlashRef = useRef<HTMLDivElement>(null);
-  const angleTextRef = useRef<HTMLSpanElement | null>(null);
+export const Cafe360Tour = ({ enablePin = true }) => {
+  const sectionRef = useRef(null);
+  const pinRef = useRef(null);
+  const iframeTiltRef = useRef(null);
+  const vhsFlashRef = useRef(null);
+  const angleTextRef = useRef(null);
   const scrollProgressRef = useRef(0);
 
   const [activeViewIndex, setActiveViewIndex] = useState(0);
-  const [renderMode, setRenderMode] = useState<'sphere' | 'embed'>('sphere');
+  const [renderMode, setRenderMode] = useState('sphere');
   const [textureLoaded, setTextureLoaded] = useState(false);
   const [corsFallbackTriggered, setCorsFallbackTriggered] = useState(false);
 
@@ -179,14 +163,13 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
     setRenderMode('embed');
   }, []);
 
-  const handleSwitchView = (index: number) => {
+  const handleSwitchView = (index) => {
     if (index === activeViewIndex) return;
     if (PANORAMA_VIEWS[index]?.mode === 'pano' && renderMode === 'sphere') {
       setTextureLoaded(false);
     }
     setActiveViewIndex(index);
 
-    // 0.35s horizontal VHS scanline flash
     if (vhsFlashRef.current) {
       gsap.fromTo(
         vhsFlashRef.current,
@@ -216,7 +199,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
         },
       });
 
-      const updateTiltAndProgress = (progress: number) => {
+      const updateTiltAndProgress = (progress) => {
         scrollProgressRef.current = progress;
 
         if (iframeTiltRef.current && (renderMode === 'embed' || activeView.mode === 'map')) {
@@ -287,7 +270,7 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
           <div className={`${styles.headerRow} js-360-reveal`}>
             <div>
               <div className={styles.kicker}>360° LEFT-TO-RIGHT EXPLORER • BHILAI</div>
-              <h2 className={styles.title}>STEP INSIDE THE 90&apos;S CAFE.</h2>
+              <h2 className={styles.title}>STEP INSIDE 70 CAFE.</h2>
             </div>
 
             <div className="stamp-pill stamp-pill--green">
@@ -379,10 +362,8 @@ export const Cafe360Tour: React.FC<Cafe360TourProps> = ({ enablePin = true }) =>
               </div>
             )}
 
-            {/* 0.35s VHS Scanline Flash */}
             <div ref={vhsFlashRef} className={styles.vhsFlash} aria-hidden="true" />
 
-            {/* Retro Camera Viewfinder HUD Overlay */}
             <div className={styles.hudOverlay} aria-hidden="true">
               <div className={styles.cornerTL} />
               <div className={styles.cornerTR} />

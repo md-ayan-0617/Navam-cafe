@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LOOKBOOK_GALLERY } from '../../data/cafeData';
@@ -7,18 +7,12 @@ import styles from './LookbookSection.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface LookbookSectionProps {
-  limit?: number;
-  kicker?: string;
-  title?: string;
-}
-
-export const LookbookSection: React.FC<LookbookSectionProps> = ({
+export const LookbookSection = ({
   limit,
   kicker = 'VISUAL LOOKBOOK • BHILAI',
   title = 'INSIDE & ON THE TABLE.',
 }) => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef(null);
   const items = limit ? LOOKBOOK_GALLERY.slice(0, limit) : LOOKBOOK_GALLERY;
 
   useEffect(() => {
@@ -26,18 +20,23 @@ export const LookbookSection: React.FC<LookbookSectionProps> = ({
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.js-look-card', {
-        y: 22,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.06,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.js-look-card',
+        { y: 18 },
+        {
+          y: 0,
+          duration: 0.45,
+          stagger: 0.04,
+          ease: 'power3.out',
+          immediateRender: false,
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();

@@ -1,15 +1,15 @@
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { Check, MessageCircle, Plus, Search } from 'lucide-react';
-import { CAFE_INFO, MENU_CATEGORIES, MENU_ITEMS, type MenuItem } from '../data/cafeData';
-import { useCafeStore, type MenuCategory } from '../store/useCafeStore';
+import { CAFE_INFO, MENU_CATEGORIES, MENU_ITEMS } from '../data/cafeData';
+import { useCafeStore } from '../store/useCafeStore';
 import { DishVisual } from '../components/artwork/DishVisual';
 import styles from './MenuPage.module.css';
 
 gsap.registerPlugin(Flip);
 
-export const MenuPage: React.FC = () => {
+export const MenuPage = () => {
   const {
     activeCategory,
     setActiveCategory,
@@ -18,11 +18,11 @@ export const MenuPage: React.FC = () => {
     clearInquiry,
   } = useCafeStore();
 
-  const gridRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const flipStateRef = useRef<Flip.FlipState | null>(null);
+  const gridRef = useRef(null);
+  const previewRef = useRef(null);
+  const flipStateRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [hoveredDish, setHoveredDish] = useState<MenuItem | null>(null);
+  const [hoveredDish, setHoveredDish] = useState(null);
 
   const visibleItems = useMemo(() => {
     return MENU_ITEMS.filter((item) => {
@@ -43,11 +43,11 @@ export const MenuPage: React.FC = () => {
   const inquiryWaUrl = useMemo(() => {
     if (selectedDishes.length === 0) return '#';
     const lines = selectedDishes.map((d) => `• ${d.name} (₹${d.price})`).join('\n');
-    const msg = `Hello *The 90's Cafe (Bhilai)*! I'd like to inquire / pre-order these pure-veg items for my table:\n${lines}\n\nEstimated Subtotal: ₹${selectedTotal}`;
+    const msg = `Hello *70 Cafe (Bhilai)*! I'd like to inquire / pre-order these pure-veg items for my table:\n${lines}\n\nEstimated Subtotal: ₹${selectedTotal}`;
     return `https://wa.me/${CAFE_INFO.whatsappRaw}?text=${encodeURIComponent(msg)}`;
   }, [selectedDishes, selectedTotal]);
 
-  const handleSelectCategory = (cat: MenuCategory) => {
+  const handleSelectCategory = (cat) => {
     if (cat === activeCategory) return;
     if (gridRef.current) {
       flipStateRef.current = Flip.getState(gridRef.current.querySelectorAll('.js-flip-card'));
@@ -84,7 +84,7 @@ export const MenuPage: React.FC = () => {
     return () => ctx.revert();
   }, [activeCategory]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e) => {
     if (!previewRef.current) return;
     gsap.to(previewRef.current, {
       x: e.clientX + 24,
@@ -100,7 +100,12 @@ export const MenuPage: React.FC = () => {
         <div className={styles.header}>
           <div>
             <div className={styles.kicker}>100% PURE VEGETARIAN &amp; VEGAN KITCHEN • BHILAI</div>
-            <h1 className={styles.title}>THE 90&apos;S TRACKLIST MENU.</h1>
+            <h1 className={styles.title}>
+              <span style={{ fontFamily: 'var(--font-brand)', color: 'var(--accent-red)' }}>
+                70 CAFE
+              </span>{' '}
+              TRACKLIST MENU.
+            </h1>
             <p className={styles.subtitle}>
               19 freshly crafted pure-veg dishes, specialty Chikmagalur coffees, sourdough garlic
               breads, and nostalgic desserts. Tap &ldquo;Add to Table Inquiry&rdquo; to build a
@@ -115,7 +120,6 @@ export const MenuPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Barista & Kitchen Notes Callout Strip */}
         <div className={styles.notesStrip}>
           <div className={styles.noteItem}>
             <div className={styles.noteTitle}>PLANT-MILK BARISTA SWAP</div>
@@ -131,7 +135,6 @@ export const MenuPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Search & GSAP FLIP Category Tabs */}
         <div className={styles.controlsWrap}>
           <div className={styles.searchRow}>
             <Search size={16} />
@@ -163,7 +166,6 @@ export const MenuPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Food Photography Dish Cards Grid */}
         <div ref={gridRef} className={styles.dishGrid}>
           {visibleItems.map((item) => {
             const added = inquiryItems.includes(item.id);
@@ -224,7 +226,6 @@ export const MenuPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick-Select Table Inquiry Bar */}
       {selectedDishes.length > 0 && (
         <div className={styles.inquiryDock} role="region" aria-label="Table Order Inquiry">
           <div className={styles.inquiryMeta}>
@@ -247,7 +248,6 @@ export const MenuPage: React.FC = () => {
         </div>
       )}
 
-      {/* Desktop Hover Polaroid Preview */}
       <div
         ref={previewRef}
         className={`desktop-only-cursor ${styles.floatingPreview} ${

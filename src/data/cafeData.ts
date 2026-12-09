@@ -23,9 +23,9 @@ export interface CafeInfo {
 }
 
 export const CAFE_INFO: CafeInfo = {
-  name: "The 90's Cafe",
-  shortName: "THE 90'S CAFE",
-  descriptor: '1990S VINYL, MALGUDI NOSTALGIA & PURE VEG CAFE • BHILAI',
+  name: '70 Cafe',
+  shortName: '70 CAFE',
+  descriptor: 'VINYL, MALGUDI NOSTALGIA & PURE VEG CAFE • BHILAI',
   address: 'Shivaji Chowk, Nehru Nagar East, Bhilai, Chhattisgarh 490020',
   landmark: 'Shivaji Chowk • Nehru Nagar East',
   city: 'Bhilai',
@@ -173,7 +173,7 @@ export const VINYL_WALL_TILES: WallTile[] = [
     col: 8,
     kind: 'vinyl',
     title: 'BHILAI DUB LP',
-    subtitle: 'The 90s Cafe House Pressing',
+    subtitle: '70 Cafe House Pressing',
     year: '1999',
     labelColor: '#D93829',
     accentColor: '#F2EFE9',
@@ -915,25 +915,7 @@ export interface LookbookPhoto {
 export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
   {
     id: 'look-1',
-    tag: 'INTERIOR • 01',
-    title: 'VINYL CHECKERBOARD WALL',
-    caption: '24 black-framed 12-inch vinyl records & 90s Indian music legends lit by track lights.',
-    image: '/images/vinyl-wall.jpg',
-    fallbackImage: '/images/cafe-retro-wall.jpg',
-    aspect: 'landscape',
-  },
-  {
-    id: 'look-2',
-    tag: 'MURAL • 02',
-    title: 'MALGUDI STATION SKETCH WALL',
-    caption: 'Hand-inked Swami, Postbox Red kite & "ता ना ना ताना ना ना..." above leather booths.',
-    image: '/images/malgudi-mural.jpg',
-    fallbackImage: '/images/cafe-ac-booths.jpg',
-    aspect: 'landscape',
-  },
-  {
-    id: 'look-3',
-    tag: 'SIGNATURE POUR • 03',
+    tag: 'SIGNATURE POUR • 01',
     title: 'ESPRESSO AFFOGATO POUR',
     caption: 'Hot Chikmagalur dark roast poured tableside over Madagascar vanilla bean gelato.',
     image: '/images/affogato.jpg',
@@ -941,8 +923,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-4',
-    tag: 'INDOOR AC • 04',
+    id: 'look-2',
+    tag: 'INDOOR AC • 02',
     title: 'WARM AC LOUNGE & BOOTHS',
     caption: 'Quilted saddle leather booths and rustic walnut tables for unhurried catch-ups.',
     image: '/images/cafe-ac-booths.jpg',
@@ -950,8 +932,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-5',
-    tag: 'EVENING PATIO • 05',
+    id: 'look-3',
+    tag: 'EVENING PATIO • 03',
     title: 'FAIRY-LIT OUTDOOR PATIO',
     caption: 'Breezy Bhilai evenings under warm Edison string lights and acoustic playlists.',
     image: '/images/cafe-outdoor-patio.jpg',
@@ -959,8 +941,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-6',
-    tag: 'LIVE STAGE • 06',
+    id: 'look-4',
+    tag: 'LIVE STAGE • 04',
     title: 'ACOUSTIC GUITAR CORNER',
     caption: 'Our emerald guitar & walnut platform ready for Friday night unplugged sessions.',
     image: '/images/cafe-acoustic-corner.jpg',
@@ -968,8 +950,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-7',
-    tag: 'OVEN FRESH • 07',
+    id: 'look-5',
+    tag: 'OVEN FRESH • 05',
     title: 'LOADED CHEESE GARLIC BREAD',
     caption: 'Blistered golden sourdough brushed with roasted garlic herb butter and molten cheese.',
     image: '/images/garlic-bread.jpg',
@@ -977,8 +959,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-8',
-    tag: 'SHARING PLATTER • 08',
+    id: 'look-6',
+    tag: 'SHARING PLATTER • 06',
     title: '90S VEG SLIDER & FRIES BASKET',
     caption: 'Crispy herb-patty sliders with masala fries — built for college squads & match nights.',
     image: '/images/sliders.jpg',
@@ -986,8 +968,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-9',
-    tag: 'CHAI TIME • 09',
+    id: 'look-7',
+    tag: 'CHAI TIME • 07',
     title: 'BOMBAY MASALA & KESAR CHAI',
     caption: 'Slow-simmered spiced cutting chai served steaming during 4 PM – 7 PM Sunset Hours.',
     image: '/images/masala-chai.jpg',
@@ -995,8 +977,8 @@ export const LOOKBOOK_GALLERY: LookbookPhoto[] = [
     aspect: 'landscape',
   },
   {
-    id: 'look-10',
-    tag: 'ANALOG SOUL • 10',
+    id: 'look-8',
+    tag: 'ANALOG SOUL • 08',
     title: 'VINYL TURNTABLE & MEMORABILIA',
     caption: 'Real grooves, warm stylus crackle & 1990s nostalgia spinning daily 11 AM – 11 PM.',
     image: '/images/cafe-retro-wall.jpg',
@@ -1130,7 +1112,7 @@ export interface FaqItem {
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'Is The 90’s Cafe 100% Pure Vegetarian?',
+    question: 'Is 70 Cafe 100% Pure Vegetarian?',
     answer:
       'Yes — 100% pure vegetarian. Our kitchen, ovens, fryers, and cold dessert prep are strictly meat-free and egg-free across every single menu item.',
   },
@@ -1168,74 +1150,103 @@ export const FAQ_ITEMS: FaqItem[] = [
 
 export interface ScrapbookItem {
   id: string;
-  type: 'polaroid' | 'stamp' | 'cassette' | 'ticket';
+  stamp: string;
   title: string;
   caption: string;
   tag: string;
+  dateLabel: string;
+  tableNote: string;
   initialX: number;
   initialY: number;
   rotate: number;
   accent: string;
-  image?: string;
+  image: string;
 }
 
 export const SCRAPBOOK_ITEMS: ScrapbookItem[] = [
   {
     id: 'scrap-1',
-    type: 'polaroid',
-    title: 'THE VINYL WALL',
-    caption: '24 black frames & spinning legends on our plaster wall.',
-    tag: 'INTERIOR • 01',
-    initialX: 40,
-    initialY: 30,
-    rotate: -5,
+    stamp: 'SIDE A • TABLE 04',
+    title: 'TAPES, POLAROIDS & LATTE ART',
+    caption: 'Warm walnut tables layered with analog mixtapes, instant camera prints, and house cappuccino pours.',
+    tag: 'MEMORY • 01',
+    dateLabel: 'EVENING SESSION • 06:15 PM',
+    tableNote: 'Walnut Booth • Cappuccino + Classic Mixtape',
+    initialX: 36,
+    initialY: 28,
+    rotate: -4,
     accent: '#D93829',
-    image: '/images/vinyl-wall.jpg',
+    image: '/images/scrap-flatlay.jpg',
   },
   {
     id: 'scrap-2',
-    type: 'polaroid',
-    title: 'MALGUDI STATION MURAL',
-    caption: 'Hand-inked Swami, red kite & "ता ना ना ताना ना ना..."',
-    tag: 'MURAL • 02',
-    initialX: 310,
-    initialY: 55,
-    rotate: 4,
+    stamp: 'UNPLUGGED • FRIDAY 8 PM',
+    title: 'EMERALD ACOUSTIC CORNER',
+    caption: 'Warm fairy lights, exposed terracotta brick, steamed chai glasses, and acoustic guitar sets every weekend.',
+    tag: 'STAGE • 02',
+    dateLabel: 'FRIDAY NIGHT • 08:30 PM',
+    tableNote: 'Stage Corner • Masala Chai & Acoustic Jam',
+    initialX: 320,
+    initialY: 42,
+    rotate: 3,
     accent: '#1E5641',
-    image: '/images/malgudi-mural.jpg',
+    image: '/images/scrap-acoustic-jam.jpg',
   },
   {
     id: 'scrap-3',
-    type: 'cassette',
-    title: 'TDK C-90 MIXTAPE',
-    caption: 'SIDE A: 90s Monsoon Hits • SIDE B: Unplugged Bhilai',
-    tag: '90 MIN • STEREO',
-    initialX: 580,
-    initialY: 25,
+    stamp: 'ANALOG • HEADPHONE BAR',
+    title: 'WALKMAN & CUTTING CHAI',
+    caption: 'Orange foam headphones, handwritten mixtape notebooks, and piping hot masala chai on seasoned timber.',
+    tag: 'SOUND • 03',
+    dateLabel: 'MONSOON MATINEE • 04:45 PM',
+    tableNote: 'Window Bench • Kesar Masala Chai + Vol. 1',
+    initialX: 604,
+    initialY: 24,
     rotate: -3,
     accent: '#E59A3C',
+    image: '/images/scrap-walkman-chai.jpg',
   },
   {
     id: 'scrap-4',
-    type: 'ticket',
-    title: 'MALGUDI EXPRESS',
-    caption: 'PLATFORM 02 • SHIVAJI CHOWK TO 1995 • PURE VEG PASS',
-    tag: 'ADMIT TWO',
-    initialX: 160,
-    initialY: 260,
-    rotate: 6,
+    stamp: 'CHIKMAGALUR POUR • 70 CAFE',
+    title: 'SIGNATURE ESPRESSO AFFOGATO',
+    caption: 'Double-shot single-origin dark roast poured tableside over Madagascar vanilla gelato and crushed walnuts.',
+    tag: 'POUR • 04',
+    dateLabel: 'BESTSELLER • ₹180',
+    tableNote: 'Track 01 • Hot Espresso + Cold Gelato',
+    initialX: 88,
+    initialY: 270,
+    rotate: 4,
     accent: '#D93829',
+    image: '/images/affogato.jpg',
   },
   {
     id: 'scrap-5',
-    type: 'stamp',
-    title: '100% PURE VEG',
-    caption: 'Zero meat. Zero egg. Vegan & Jain friendly kitchen.',
-    tag: 'BHILAI • 490020',
-    initialX: 470,
-    initialY: 250,
-    rotate: -7,
+    stamp: 'WOOD-OVEN PULL • PURE VEG',
+    title: 'LOADED CHEESE GARLIC BREAD',
+    caption: 'Hand-stretched sourdough brushed with roasted garlic herb butter and molten triple mozzarella pull.',
+    tag: 'KITCHEN • 05',
+    dateLabel: 'HOUSE FAVORITE • ₹199',
+    tableNote: 'Track 02 • Roasted Garlic Cloves & Herbs',
+    initialX: 372,
+    initialY: 262,
+    rotate: -5,
+    accent: '#6E4730',
+    image: '/images/garlic-bread.jpg',
+  },
+  {
+    id: 'scrap-6',
+    stamp: 'SHIVAJI CHOWK • BHILAI',
+    title: 'FAIRY-LIT EVENING PATIO',
+    caption: 'Breezy outdoor courtyard seating glowing under golden string lights for group catch-ups and late-night chai.',
+    tag: 'PATIO • 06',
+    dateLabel: 'NIGHTS • TILL 11:00 PM',
+    tableNote: 'Outdoor Courtyard • Open Daily 11AM–11PM',
+    initialX: 656,
+    initialY: 276,
+    rotate: 3,
     accent: '#1E5641',
+    image: '/images/cafe-outdoor-patio.jpg',
   },
 ];
 
@@ -1432,7 +1443,7 @@ export const PANORAMA_VIEWS: PanoramaView[] = [
     mode: 'map',
     tabLabel: '03 / CAFE AMBIENCE & STREET VIEW',
     title: 'SHIVAJI CHOWK 3D MAP & STREET EXPLORER',
-    subtitle: "The 90's Cafe, Shivaji Chowk, Nehru Nagar East, Bhilai • Free Parking at Gate",
+    subtitle: '70 Cafe, Shivaji Chowk, Nehru Nagar East, Bhilai • Free Parking at Gate',
     panoId: 'SHIVAJI-CHOWK-3D',
     lat: 21.2096714,
     lng: 81.3260478,
@@ -1440,7 +1451,7 @@ export const PANORAMA_VIEWS: PanoramaView[] = [
     pitch: 0,
     textureUrl: '',
     embedUrl:
-      'https://maps.google.com/maps?q=21.2096714,81.3260478+(The+90%27s+Cafe,+Shivaji+Chowk,+Bhilai)&t=k&z=19&output=embed',
+      'https://maps.google.com/maps?q=21.2096714,81.3260478+(70+Cafe,+Shivaji+Chowk,+Bhilai)&t=k&z=19&output=embed',
     accentColor: '#E59A3C',
     hotspots: [],
   },
